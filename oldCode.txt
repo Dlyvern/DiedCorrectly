@@ -1,0 +1,4507 @@
+//Player
+#pragma once
+#include <string>
+using namespace std;
+struct Player {
+
+	//Player's stats
+
+	float hp = 100.0f;
+	float maxHp = 100.0f;
+	int armor = 0;
+	int mana = 20;
+	int maxMana = 20;
+	float damage = 0.0f;
+	int strength = 0;
+	int healPotionEfficient = 10;
+	int manaPotionEfficient = 10;
+	int lucky = 3;
+	float hunger = 100.0f;
+	float thirsty = 100.0f;
+	float sleep = 100.0f;
+	bool successCrit = false;
+	bool successDodge = false;
+	bool successMiss = false;
+	bool successDidNotMiss = true;
+	bool successParry = false;
+	int howManyHits = 0;
+	int howManyHitsAccuracy = 0;
+	int answerMain = 0;
+	const int maxAccuracy = 100;
+	float accuracy = 0.0f;
+	int difference = 0;
+
+	//Clothes
+
+	string currentHeadArmor = "Rags";
+	string currentTorsoArmor = "Rags";
+	string currentLegsArmor = "Rags";
+	string currentShoesArmor = "Rags";
+
+	bool steelHelmet = false;
+	bool ironHelmet = false;
+	bool thornyArmorHead = false;
+
+	bool leatherJacket = false;
+	bool ironArmorTorso = false;
+	bool thornyArmorTorso = false;
+
+	bool raggedPants = false;
+	bool leatherPants = false;
+	bool ironArmorLegs = false;
+	bool thornyArmorLegs = false;
+
+	bool raggedShoes = false;
+	bool leatherShoes = false;
+	bool ironArmorShoes = false;
+	bool thornyArmorShoes = false;
+
+	float resistance = 0.0f;
+	float thorns = 0.0f;
+	float dodge = 0.0f;
+
+	//Player's skills
+
+	int skills = 1;
+	int level = 1;
+	int experience = 0;
+	int skillsMedicine = 1;
+	int skillsMasterOfWeapons = 1;
+	int skillsDamageResistance = 1;
+	int skillsScience = 1;
+	int skillsDeepPockets = 1;
+	int skillsLucky = 1;
+	int skillsManaSharpness = 1;
+	int skillsInvisibility = 1;
+
+	//Player's weapon
+
+	float totalDamage = 1.0f;
+	int shotgunShellsReload = 2;
+	int shotgunShellsCarry = 1;
+	int shotgunShellsCarryMax = 4;
+	int shotgunDamage = 10;
+	int requiresStrengthForWeapon = 0;
+	bool dagger = false;
+	bool machete = false;
+	bool katana = false;
+	bool axe = false;
+	string currentWeapon = "An Old Sword";
+
+	//Player's shields
+
+	int reistanceShield = 1;
+	int parryChance = 1;
+	bool woodShield = false;
+	string currentShield;
+
+	//Player's buffs and other things
+
+	int killedEnemies = 0;
+	int newStage = 5;
+	bool eventRock = false;
+	bool savedGuy = false;
+	bool sideQuestSkinRatAccept = false;
+	bool sideQuestSkinRatDidNotAccept = false;
+	bool bloodingGuy = false;
+	int SkinRat = 0;
+	bool tutorialBonfire = true;
+	bool getSomething = false;
+	int queueDodge = 0;
+	int queueCritHit = 0;
+	bool hardMode = false;
+	bool findAlchemyTable = false;
+	bool findWizard = false;
+	bool isPoisoned = false;
+	bool isBleeding = false;
+	bool inFire = false;
+	bool isElectricity = false;
+	bool isFrozen = false;
+	bool healed = false;
+	int damageEffect = 0;
+
+	bool ratBoss = false;
+	bool orgEnemy = false;
+	bool goblinEnemy = false;
+	bool ratEnemy = false;
+
+	bool fight = false;
+
+	//Potions
+
+	int randomPotions = 0;
+	int flamePotion = 0;
+	int frostPotion = 0;
+	int poisonPotion = 0;
+	int healPotionUse = 0;
+	int strengthPotion = 0;
+	int experiencePotion = 0;
+	//Scrolls
+
+	int randomScrolls = 0;
+
+	//Crafting materials
+
+	int scrap = 0;
+	int blade = 0;
+	int tape = 0;
+	int wire = 0;
+
+	//Unique crafting materials
+
+	int poisonBerries = 0;
+	int coolingRadiator = 0;
+	int flint = 0;
+
+	//Magic
+
+	bool Invisibility = false;
+	bool sharpWeapon = false;
+
+	int powerOfSharpness = 2;
+	int powerOfInvisibility = 1;
+
+	bool learnedSharpWeapon = false;
+	bool learnedInvisibility = false;
+
+
+	//Items
+
+	int keys = 0;
+	int goldKeys = 0;
+	int bronzeKeys = 0;
+	int steelKeys = 0;
+	int silverKeys = 0;
+	bool keyForAlchemyTable = false;
+	int rockUpgrade = 0;
+	int Meat = 1;
+	int fuel = 5;
+	int golds = 100;
+	int healPotion = 2;
+	int manaPotion = 2;
+	//Talismans and rings
+
+	bool recoveryRing = false;
+	bool resistanceRing = false;
+	int slotsForRings = 0;
+
+	bool talisman = false;
+
+	//Debaffs
+	// 
+	//To change variables to normal after debaffs(Rat gave you debaff that decreases your armor for 3 turns, after these turns you armor shoul
+	//be normal and thats why I made these variables
+	int armorMinus;
+	int strengthMinus;
+};
+//Enemies
+#pragma once
+struct totalEnemy {
+	float totalHp = 0.0f;
+	float totalDamage = 0.0f;
+	float totalArmor = 0;
+	bool isPoisoned = false;
+	bool isBleeding = false;
+	bool inFire = false;
+	bool isElectricity = false;
+	bool isFrozen = false;
+	bool healed = false;
+	bool successDodgeEnemy = false;
+	int takenFireDamage = 0;
+	int takenFrozenDamage = 0;
+	int takenElectricityDamage = 0;
+	int takenBleedingDamage = 0;
+	int takenPoisonDamage = 0;
+	int totalTakenDamage = 0;
+	int timeInFire = 0;
+	int timeIsFrozen = 0;
+	int timeIsParalized = 0;
+	int timeIsBleeding = 0;
+	int timeIsPoisoned = 0;
+};
+class Enemies {
+public:
+	int armor;
+	float hp;
+	float damage;
+
+	void changeStatusEasy(int armor, float hp, float damage) {
+		this->armor = armor;
+		this->hp = hp;
+		this->damage = damage;
+	}
+	void changeStatusMedium(int armor, float hp, float damage) {
+		this->armor = armor;
+		this->hp = hp;
+		this->damage = damage;
+	}
+	void changeStatusHard(int armor, float hp, float damage) {
+		this->armor = armor;
+		this->hp = hp;
+		this->damage = damage;
+	}
+	void changeStatusNightmare(int armor, float hp, float damage) {
+		this->armor = armor;
+		this->hp = hp;
+		this->damage = damage;
+	}
+	void changeStatusJesus(int armor, float hp, float damage) {
+		this->armor = armor;
+		this->hp = hp;
+		this->damage = damage;
+	}
+
+	void setStatus(totalEnemy* enemy) {
+		enemy->totalArmor = armor;
+		enemy->totalHp = hp;
+		enemy->totalDamage = damage;
+	}
+	void nextStage() {
+		armor += 2;
+		hp += 5;
+		damage += 3;
+	}
+};
+
+class Rat : public Enemies {
+public:
+	void frostBite(Player *player) {
+		player->armor -= 5;
+		player->hp -= 20;
+		player->strength -= 2;
+
+		player->armorMinus += 5;
+		player->strengthMinus += 2;
+}
+};
+
+class Org : public Enemies {
+	
+};
+
+class Goblin : public Enemies{
+	
+};
+//Weapons
+#pragma once
+#include "Player.h"
+class Weapon {
+public:
+	float damage;
+	int requiresStrength;
+	int upgradeStrength = 2;
+	int slotsForUpgrade = 2;
+	int level = 1;
+	int requiresRocks = 2;
+	bool fireEffect = false;
+	bool bleedingEffect = false;
+	bool electricalEffect = false;
+	bool poisonEffect = false;
+	bool frostEffect = false;
+
+	void setStatus(Player* player) {
+		player->damage = damage;
+		player->requiresStrengthForWeapon = requiresStrength;
+	}
+	void upgrade(){
+		damage += upgradeStrength;
+		requiresRocks += 3;
+		upgradeStrength += 2;
+		level += 1;
+	}
+	void changeStatus(float damage, int requiresStrength) {
+		this->damage = damage;
+		this->requiresStrength = requiresStrength;
+	}
+};
+
+class Sword : public Weapon {
+	
+};
+
+class Dagger : public Weapon {
+	
+};
+
+class Machete : public Weapon {
+	
+};
+
+class Katana : public Weapon {
+	
+};
+
+class Axe : public Weapon {
+	
+};
+#pragma once
+#include "Player.h"
+//Armor
+class Head {
+public:
+	float resistance = 0.0f;
+	float thorns = 0.0f;
+	float dodge = 0.2f;
+
+	void steelHelmet() {
+		resistance = 1.5;
+		dodge = 0.1f;
+	}
+	void ironHelmet() {
+		resistance = 2;
+		dodge = 0.0f;
+	}
+	void thornyArmor() {
+		resistance = 1;
+		thorns = 3;
+		dodge = 0.0f;
+	}
+};
+class Torso {
+public:
+	float resistance = 0.0f;
+	float thorns = 0.0f;
+	float dodge = 0.5f;
+
+	void leatherJacket() {
+		resistance = 1;
+		dodge = 0.3f;
+	}
+	void ironArmor() {
+		resistance = 3;
+		dodge = 0.2f;
+	}
+	void thornyArmor() {
+		resistance = 1;
+		thorns = 5;
+		dodge = 0.0f;
+	}
+};
+
+class Legs {
+public:
+	float resistance = 0.0f;
+	float thorns = 0.0f;
+	float dodge = 0.3f;
+
+	void raggedPants() {
+		resistance = 0.5;
+		dodge = 0.2f;
+	}
+	void leatherPants() {
+		resistance = 1;
+		dodge = 0.1f;
+	}
+	void ironArmor() {
+		resistance = 2.5;
+		dodge = 0.0f;
+	}
+	void thornyArmor() {
+		resistance = 1;
+		thorns = 2.5;
+		dodge = 0.0f;
+	}
+};
+class Shoes {
+public:
+	float resistance = 0.0f;
+	float thorns = 0.0f;
+	float dodge = 0.0f;
+
+	void raggedShoes() {
+		resistance = 0.5;
+	}
+	void leatherShoes() {
+		resistance = 1;
+	}
+	void ironArmor() {
+		resistance = 2.5;
+	}
+	void thornyArmor() {
+		resistance = 1;
+		thorns = 2.5;
+	}
+};
+#pragma once
+#include "Player.h"
+//Shields
+class Shield {
+public:
+	int resistance = 50;
+	int parryChance = 8;
+	virtual void changeStatus(Player* player) = 0;
+};
+
+class woodShield : public Shield {
+	int resistance = 50;
+	int parryChance = 8;
+	//fire resistance; frost resistance and etc.
+public:
+	void changeStatus(Player* player) override {
+		player->reistanceShield = resistance;
+		player->parryChance = parryChance;
+	}
+};
+#pragma once
+#include "Player.h"
+#include <time.h> 
+#include <ctime>
+class Potions {
+public:
+	int totalDamage;
+	int totalDurationOfEffect;
+	int getStrength;
+	int getHp;
+	int level;
+	void setStatus(Player *player) {
+		player->hp += getHp;
+		player->strength += getStrength;
+		player->level += level;
+		player->skills += level;
+	}
+};
+
+class flamePotion {
+	int damage = 5;
+	int durationOfEffect = 4;
+public:
+	void changeStatus(Potions *potion) {
+		potion->totalDamage = damage;
+		potion->totalDurationOfEffect = durationOfEffect;
+		potion->getHp = 0;
+		potion->getStrength = 0;
+		potion->level = 0;
+	}
+};
+
+class frostPotion{
+	int damage = 3;
+	int durationOfEffect = 6;
+public:
+	void changeStatus(Potions* potion) {
+		potion->totalDamage = damage;
+		potion->totalDurationOfEffect = durationOfEffect;
+		potion->getHp = 0;
+		potion->getStrength = 0;
+		potion->level = 0;
+	}
+};
+
+class poisonPotion{
+	int damage = 2;
+	int durationOfEffect = 10;
+public:
+	void changeStatus(Potions* potion) {
+		potion->totalDamage = damage;
+		potion->totalDurationOfEffect = durationOfEffect;
+		potion->getHp = 0;
+		potion->getStrength = 0;
+		potion->level = 0;
+	}
+};
+
+class strengthPotion {
+public:
+	void changeStatus(Potions* potion) {
+		srand(unsigned(time(0)));
+		int strength = 1 + rand() % 3;
+		potion->getStrength = strength;
+		potion->totalDamage = 0;
+		potion->totalDurationOfEffect = 0;
+		potion->getHp = 0;
+		potion->level = 0;
+	}
+};
+class experiencePotion {
+public:
+	void changeStatus(Potions* potion) {
+		srand(unsigned(time(0)));
+		int level = 1 + rand() % 2;
+		potion->level = level;
+		potion->totalDamage = 0;
+		potion->totalDurationOfEffect = 0;
+		potion->getHp = 0;
+		potion->getStrength = 0;
+	}
+};
+class healPotions {
+public:
+	void changeStatus(Potions* potion) {
+		srand(unsigned(time(0)));
+		int heal = 10 + rand() % 100;
+		potion->getHp = heal;
+		potion->totalDamage = 0;
+		potion->totalDurationOfEffect = 0;	
+		potion->getStrength = 0;
+		potion->level = 0;
+	}
+};
+#pragma once
+
+#include"Enemies.h"
+#include"Player.h"
+
+class Effects {
+public:
+
+	int bleedingDamage;
+	int bleedingtime;
+
+	int fireDamage;
+	int burningTime;
+
+	int FrostDamage;
+	int frozenTime;
+
+	int poisonDamage;
+	int poisonedTime;
+
+	void bleeding(Effects *effectPerson) {
+
+}
+};
+
+class playerEffects : public Effects {
+
+};
+class enemyEffects : public Effects {
+	int electricityDamage;
+	int shockedTime;
+	int fireDamage;
+	int burningTime;
+};
+/*
+In progress:
+
+Side quests from Farrier
+
+casino to win golds(rat race) ( if win then bet * 3 or * 2)
+
+Description every enemy
+
+Different loot droping from enemies
+
+More skills
+
+You can barely lift this sword(make many weapons and every weapon is unique)
+
+Make a backpack(if you are overloaded then your damage will decrease and you won't be able to parry/dodge, make a critical hit)
+
+More talismans or rings
+
+Fight subtitles(bad idea)
+
+Make a story(Maybe carma system(if you're killing a lot of enemies, do not help to anyone -> your carma decreases and if you have a
+bad carma at the end of the game then you will stay at the dungeon forever(maybe you will become the king of this dungeon or something)
+
+If you are playing in hard mode enemies can make debaffs like freezing or something
+
+maybe you have to find workbench
+
+Farrier sells random stuffs every time(Also you can sell your stuff)
+
+Timer during the fight
+
+Make a shield(like the real one, also it should not has 100% resistance to damage. I mean do shields like Dark Souls did)
+
+Scrool that decreases needed strength for weapon
+
+Make the place where you can upgrade your armor(like forge but for armor)
+
+Unique enemies which drop unique materials for crafting
+
+Make class Potions
+
+Make class Shotgun (you can use different types of bullets
+
+Make a pattern of variable of armor and use it during the fight and when the fight is over you just delete that pattern
+*/
+
+#include "Weapons.h"
+#include "Player.h"
+#include "Enemies.h"
+#include "Armor.h"
+#include "Shield.h"
+#include "Potions.h"
+#include "Effects.h"
+
+#include <iostream>
+#include <string>
+#include <random>
+#include <ctime>
+#include <stdlib.h> 
+#include <time.h> 
+#include <conio.h>
+#include <dos.h> 
+#include <windows.h>
+#include <algorithm>
+#include <cstdlib>
+
+COORD CursorPosition;
+HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+using namespace std;
+
+void gotoxy(short int x, short int y) {
+	CursorPosition.X = x;
+	CursorPosition.Y = y;
+	SetConsoleCursorPosition(console, CursorPosition);
+}
+
+void gameOver() {
+
+	system("cls");
+	cout << endl;
+	cout << "--------------------------" << endl;
+	cout << "\n-------- Game Over -------" << endl;
+	cout << "\n--------------------------" << endl << endl;
+	exit(0);
+
+}
+
+void Instructions() {
+	system("cls");
+	cout << "Instructions";
+	cout << "\n----------------";
+	cout << "\n Your main goal is to get out of dungeon and survive. ";
+	cout << "\n\n It is RPG game.";
+	cout << "\n Every choice is correct and has consequences";
+	cout << "\n If you see (click) just press any key to continue";
+	cout << "\n WARNING! Many scripts in this game linked to 'Fight System'";
+	cout << "\n So, if you do not see any changes after wearing  new clothes or something like that";
+	cout << "\n Just take a fight and changes will apply";
+	cout << "\nAnd also";
+	cout << "\n Ragged clothes DO HAVE resistance bonus";
+	cout << "\n\n Press any key to exit";
+	_getche();
+}
+
+void Story() {
+
+	system("cls");
+
+	cout << "You are adventure who likes explore caves.";
+	cout << "\n\n One day you found ancient cave which have being abounded for years. ";
+	cout << "\n You decide to go there.";
+	cout << "\n After one hour of riding you got there and started to go down.";
+	cout << "\n But suddenly your rope's come off and you fell down. ";
+	cout << "\n\n Press any key to exit";
+	_getche();
+
+}
+
+typedef Player TPlayer, * PPlayer;
+
+Player player;
+
+totalEnemy enemy;
+Rat rat;
+Org org;
+Goblin goblin;
+
+Sword sword;
+Dagger dagger;
+Machete machete;
+Katana katana;
+Axe axe;
+
+woodShield wShield;
+
+Head head;
+Torso torso;
+Legs legs;
+Shoes shoes;
+
+Potions potion;
+flamePotion fPotion;
+healPotions hpotion;
+frostPotion frPotion;
+poisonPotion pPotion;
+strengthPotion sPotion;
+experiencePotion ePotion;
+
+Effects person;
+Effects enemyB;
+
+void checkStatus();
+void Skills();
+void Shop();
+void Forge();
+void eventFarrier();
+void eventRock();
+void Begin();
+void ChooseDifficulty();
+void ShowEasy();
+void ShowNightmare();
+void ShowW();
+void usePotions(TPlayer* pointPtr, totalEnemy *pEtr);
+void useScrolls(TPlayer* pointPtr, totalEnemy* pEtr);
+void restBonfire();
+void checkStatusAfterFight();
+void tutorialBonfire();
+void inventory();
+void ratRaces();
+void workBench();
+void distributionSkillPoints();
+void genCritHit(TPlayer* pointPtr, int lucky, int howManyHits, int queue);
+void genDodge(TPlayer* pointPtr, int lucky, float dodge, int queue);
+void genAccuracy(TPlayer* pointPtr, int lucky, float accuracy, int howManyHitsAccuracy, int difference);
+void genParry(TPlayer* pointPtr, int lucky, int parryChance);
+void foundDoor();
+void foundChest();
+void foundSomething();
+void hardModeShow();
+void bleedingGuy();
+void Wizard();
+void AlchemyTable();
+void changeWeapon();
+void changeClothes();
+void changeShield();
+
+void Fight()
+{
+	srand(unsigned(time(0)));
+	TPlayer p;
+	PPlayer pPtr = &p;
+	totalEnemy* pEtr = &enemy;
+	int timeCritHit = 0;
+	int timeDodge = 0;
+	int timeMiss = 0;
+	int timeParry = 0;
+	int timeShield = 0;
+	int timeFrostBite = 0;
+	player.fight = true;
+	int invisible = 0;
+	int timeForSpecialAttack = (1 + rand() % 10) + 1;
+	do {
+
+		if (enemy.totalArmor < 0)
+			enemy.totalArmor = 2;
+
+		if (enemy.totalDamage <= 0)
+			enemy.totalDamage = 3;
+
+		timeDodge > 0 ? timeDodge -= 1 : NULL;
+		timeCritHit > 0 ? timeCritHit -= 1 : NULL;
+		timeMiss > 0 ? timeMiss -= 1 : NULL;
+		timeParry > 0 ? timeParry -= 1 : NULL;
+		timeShield > 0 ? timeShield -= 1 : NULL;
+		timeForSpecialAttack > 0 ? timeForSpecialAttack -= 1 : NULL;
+		timeFrostBite > 0 ? timeFrostBite -= 1 : NULL;
+		enemy.timeInFire > 0 ? enemy.timeInFire -= 1 : NULL;
+		enemy.timeIsBleeding > 0 ? enemy.timeIsBleeding -= 1 : NULL;
+		enemy.timeIsFrozen > 0 ? enemy.timeIsFrozen -= 1 : NULL;
+		enemy.timeIsParalized > 0 ? enemy.timeIsParalized -= 1 : NULL;
+		enemy.timeIsPoisoned > 0 ? enemy.timeIsPoisoned -= 1 : NULL;
+
+		if (enemy.timeInFire <= 0) {
+			enemy.inFire = false;
+			enemy.takenFireDamage = 0;
+		}
+		if (enemy.timeIsBleeding <= 0) {
+			enemy.isBleeding = false;
+			enemy.takenBleedingDamage = 0;
+		}
+		if (enemy.timeIsFrozen <= 0) {
+			enemy.isFrozen = false;
+			enemy.takenFrozenDamage = 0;
+		}
+		if (enemy.timeIsParalized <= 0) {
+			enemy.isElectricity = false;
+			enemy.takenElectricityDamage = 0;
+		}
+		if (enemy.timeIsPoisoned <= 0) {
+			enemy.isPoisoned = false;
+			enemy.takenPoisonDamage = 0;
+		}
+		enemy.totalTakenDamage = enemy.takenBleedingDamage + enemy.takenElectricityDamage + enemy.takenFireDamage + enemy.takenFrozenDamage + enemy.takenPoisonDamage;
+
+		system("cls");
+		gotoxy(3, 2); cout << "You:";
+		gotoxy(3, 4); cout << "Hp: " << player.hp;
+		gotoxy(3, 5); cout << "Armor: " << player.armor;
+		gotoxy(3, 6); cout << "Mana: " << player.mana;
+		gotoxy(3, 7); cout << "Damage: " << player.totalDamage - (enemy.totalArmor + player.thorns + enemy.totalTakenDamage) << " (-" << enemy.totalArmor << " ) " << "Effects(+" << enemy.totalTakenDamage << " ) " << "Thorns(+" << player.thorns << " ) ";
+		gotoxy(3, 8); cout << "Mana Potions: " << player.manaPotion;
+		gotoxy(3, 9); cout << "Heal Potions: " << player.healPotion;
+		gotoxy(3, 10); cout << "Shotgun damage: " << player.shotgunDamage;
+		gotoxy(3, 11); cout << "Bullets in Shotgun left: " << player.shotgunShellsReload;
+		gotoxy(3, 12); cout << "Bullets you have: " << player.shotgunShellsCarry;
+
+		if (timeCritHit > 0) {
+			gotoxy(3, 13); cout << "Crit hit happened: ";
+		}
+
+		if (timeDodge > 0) {
+			gotoxy(3, 14); cout << "Dodge happened: ";
+		}
+
+		if (timeMiss > 0) {
+			gotoxy(3, 15); cout << "You missed: ";
+		}
+
+		gotoxy(3, 16); cout << "Click '1' to hit";
+
+		if (player.shotgunShellsReload > 0)
+		{
+			gotoxy(3, 17); cout << "Click '2' to shoot";
+		}
+		else {
+			gotoxy(3, 17); cout << "RELOAD THE SHOTGUN!";
+		}
+		gotoxy(3, 18); cout << "Click '3' to reload the weapon";
+
+		if (player.healPotion > 0) {
+			gotoxy(3, 19); cout << "Click '4' to drink the heal potion";
+		}
+		else {
+			gotoxy(3, 19); cout << "YOU DO NOT HAVE ANY HEAL POTIONS!";
+		}
+		if (player.manaPotion > 0) {
+			gotoxy(3, 20); cout << "Click '5' to drink the mana potion";
+		}
+		else {
+			gotoxy(3, 20); cout << "YOU DO NOT HAVE ANY MANA POTIONS";
+		}
+
+		gotoxy(3, 21); cout << "Click '6' to raise the shield(Attack with the raised shield)";
+
+		if (player.learnedSharpWeapon == true) {
+			gotoxy(3, 22); cout << "Click '7' to sharp your weapon(- 20 mana, + 2 damage)";
+		}
+		else {
+			gotoxy(3, 22); cout << "This is unlearned magic";
+		}
+
+
+		if (player.learnedInvisibility == true) {
+			gotoxy(3, 23); cout << "Click '8' to become invisible(-25 mana, - " << player.powerOfInvisibility << " turn)";
+		}
+		else {
+			gotoxy(3, 23); cout << "This is unlearned magic";
+		}
+		gotoxy(3, 24); cout << "Click '9' to make a parry";
+		if (player.randomPotions == 0) {
+			gotoxy(3, 25); cout << "You do not have any potions!";
+		}
+		
+		gotoxy(3, 25); cout << "Click '0' to use the potion";
+		
+		
+		gotoxy(3, 25); cout << "Wait for the recovery: "<< " left";
+		
+
+		if (player.ratBoss == true) {
+			gotoxy(100, 2); cout << "THE KING RAT:";
+		}
+		else if (player.orgEnemy == true) {
+			gotoxy(100, 2); cout << "The Org:";
+		}
+		else if (player.goblinEnemy == true) {
+			gotoxy(100, 2); cout << "The Goblin:";
+		}
+		else if (player.ratEnemy == true) {
+			gotoxy(100, 2); cout << "The Rat:";
+		}
+		else if (player.savedGuy == true) {
+			gotoxy(100, 2); cout << "The thing";
+		}
+
+		gotoxy(100, 4); cout << "Hp: " << enemy.totalHp;
+		gotoxy(100, 5); cout << "Armor: " << enemy.totalArmor;
+		gotoxy(100, 6); cout << "Damage: " << enemy.totalDamage + player.damageEffect;
+
+		if (enemy.inFire == true) {
+			gotoxy(100, 7); cout << "Is burning!";
+		}
+		else if (enemy.isElectricity == true) {
+			gotoxy(100, 8); cout << "Is stunned!";
+		}
+		else if (enemy.isBleeding == true) {
+			gotoxy(100, 9); cout << "Is bleeding!";
+		}
+		else if (enemy.isFrozen == true) {
+			gotoxy(100, 10); cout << "Is frozen!";
+		}
+		else if (enemy.isPoisoned == true) {
+			gotoxy(100, 11); cout << "Is poisoned!";
+		}
+
+		if (p.inFire == true) {
+			gotoxy(3, 25); cout << "Is burning!";
+		}
+		else if (p.isElectricity == true) {
+			gotoxy(3, 26); cout << "Is stunned!";
+		}
+		else if (p.isBleeding == true) {
+			gotoxy(3, 27); cout << "Is bleeding!";
+		}
+		else if (p.isFrozen == true) {
+			gotoxy(3, 28); cout << "Is frozen!";
+		}
+		else if (p.isPoisoned == true) {
+			gotoxy(3, 29); cout << "Is poisoned!";
+		}
+		else if (timeFrostBite > 0) {
+			gotoxy(3, 30); cout << "Frost Bite Happened!";
+		}
+		if (invisible > 0) {
+			gotoxy(3, 30); cout << "Is invisible";
+		}
+		int hit = _getche();
+
+		if (hit == '1') {
+			pPtr->howManyHits += 1;
+			pPtr->queueDodge += 1;
+			pPtr->queueCritHit += 1;
+			if (player.strength < player.requiresStrengthForWeapon) {
+				pPtr->howManyHitsAccuracy += 1;
+				genAccuracy(pPtr, p.lucky, player.accuracy, p.howManyHitsAccuracy, player.difference);
+			}
+			
+			genCritHit(pPtr, p.lucky, p.howManyHits, p.queueCritHit);
+			genDodge(pPtr, p.lucky, p.dodge, p.queueDodge);
+
+			p.successCrit == true ? player.totalDamage *= 1.5, pPtr->howManyHits = 0, pPtr->queueCritHit = 0, timeCritHit = 2, p.successCrit = false : NULL;
+
+			if (invisible > 0) {				
+				invisible -= 1;
+				player.Invisibility = false;
+			}
+			else {				
+				if (p.successDodge == true) {
+					pPtr->queueDodge = 0;
+					timeDodge = 2;
+					p.successDodge = false;
+				}
+				else if(timeForSpecialAttack == 0) {
+
+					if (player.ratEnemy == true) {
+						rat.frostBite(&player);
+						timeFrostBite = 2;
+					}		
+					else if (player.orgEnemy == true) {
+
+					}
+					else if (player.goblinEnemy == true) {
+
+					}
+					timeForSpecialAttack = (1 + rand() % 10) + 1;
+				}
+				else {
+					player.hp -= enemy.totalDamage + player.damageEffect;
+				}			
+			}
+
+			p.successMiss == true ? timeMiss = 2 : NULL;
+
+			if (p.successDidNotMiss == true) {
+
+				if(player.currentWeapon == "An Old Sword") {
+
+					if (sword.bleedingEffect == true && enemy.isBleeding == false) {
+						enemy.isBleeding = true;
+						enemy.takenBleedingDamage += 3;
+						enemy.timeIsBleeding = 3;
+					}
+					if (sword.electricalEffect == true && enemy.isElectricity == false) {
+						enemy.isElectricity = true;
+						enemy.takenElectricityDamage += 2;
+						enemy.totalArmor -= 1;
+						enemy.timeIsParalized = 3;
+					}
+					if (sword.fireEffect == true && enemy.inFire == false) {
+						enemy.inFire = true;
+						enemy.takenFireDamage += 4;
+						enemy.timeInFire = 5;
+					}
+					if (sword.frostEffect == true && enemy.isFrozen == false) {
+						enemy.isFrozen = true;
+						enemy.takenFrozenDamage += 2;
+						enemy.timeInFire = 6;
+					}
+					if (sword.poisonEffect == true && enemy.isPoisoned == false) {
+						enemy.isPoisoned = true;
+						enemy.takenPoisonDamage += 2;
+						enemy.timeIsPoisoned = 10;
+					}
+				}
+
+				else if (player.currentWeapon == "Dagger") {
+					if (dagger.bleedingEffect == true && enemy.isBleeding == false) {
+						enemy.isBleeding = true;
+						enemy.takenBleedingDamage += 3;
+						enemy.timeIsBleeding = 3;
+					}
+					if (dagger.electricalEffect == true && enemy.isElectricity == false) {
+						enemy.isElectricity = true;
+						enemy.takenElectricityDamage += 2;
+						enemy.totalArmor -= 1;
+						enemy.timeIsParalized = 3;
+					}
+					if (dagger.fireEffect == true && enemy.inFire == false) {
+						enemy.inFire = true;
+						enemy.takenFireDamage += 4;
+						enemy.timeInFire = 5;
+					}
+					if (dagger.frostEffect == true && enemy.isFrozen == false) {
+						enemy.isFrozen = true;
+						enemy.takenFrozenDamage += 2;
+						enemy.timeInFire = 6;
+					}
+					if (dagger.poisonEffect == true && enemy.isPoisoned == false) {
+						enemy.isPoisoned = true;
+						enemy.takenPoisonDamage += 2;
+						enemy.timeIsPoisoned = 10;
+					}
+				}
+
+				else if (player.currentWeapon == "Machete") {
+					if (machete.bleedingEffect == true && enemy.isBleeding == false) {
+						enemy.isBleeding = true;
+						enemy.takenBleedingDamage += 3;
+						enemy.timeIsBleeding = 3;
+					}
+					if (machete.electricalEffect == true && enemy.isElectricity == false) {
+						enemy.isElectricity = true;
+						enemy.takenElectricityDamage += 2;
+						enemy.totalArmor -= 1;
+						enemy.timeIsParalized = 3;
+					}
+					if (machete.fireEffect == true && enemy.inFire == false) {
+						enemy.inFire = true;
+						enemy.takenFireDamage += 4;
+						enemy.timeInFire = 5;
+					}
+					if (machete.frostEffect == true && enemy.isFrozen == false) {
+						enemy.isFrozen = true;
+						enemy.takenFrozenDamage += 2;
+						enemy.timeInFire = 6;
+					}
+					if (machete.poisonEffect == true && enemy.isPoisoned == false) {
+						enemy.isPoisoned = true;
+						enemy.takenPoisonDamage += 2;
+						enemy.timeIsPoisoned = 10;
+					}
+				}
+
+				else if (player.currentWeapon == "Katana") {
+					if (katana.bleedingEffect == true && enemy.isBleeding == false) {
+						enemy.isBleeding = true;
+						enemy.takenBleedingDamage += 3;
+						enemy.timeIsBleeding = 3;
+					}
+					if (katana.electricalEffect == true && enemy.isElectricity == false) {
+						enemy.isElectricity = true;
+						enemy.takenElectricityDamage += 2;
+						enemy.totalArmor -= 1;
+						enemy.timeIsParalized = 3;
+					}
+					if (katana.fireEffect == true && enemy.inFire == false) {
+						enemy.inFire = true;
+						enemy.takenFireDamage += 4;
+						enemy.timeInFire = 5;
+					}
+					if (katana.frostEffect == true && enemy.isFrozen == false) {
+						enemy.isFrozen = true;
+						enemy.takenFrozenDamage += 2;
+						enemy.timeInFire = 6;
+					}
+					if (katana.poisonEffect == true && enemy.isPoisoned == false) {
+						enemy.isPoisoned = true;
+						enemy.takenPoisonDamage += 2;
+						enemy.timeIsPoisoned = 10;
+					}
+				}
+				else if (player.currentWeapon == "Axe") {
+				if (axe.bleedingEffect == true && enemy.isBleeding == false) {
+					enemy.isBleeding = true;
+					enemy.takenBleedingDamage += 3;
+					enemy.timeIsBleeding = 3;
+				}
+				if (axe.electricalEffect == true && enemy.isElectricity == false) {
+					enemy.isElectricity = true;
+					enemy.takenElectricityDamage += 2;
+					enemy.totalArmor -= 1;
+					enemy.timeIsParalized = 3;
+				}
+				if (axe.fireEffect == true && enemy.inFire == false) {
+					enemy.inFire = true;
+					enemy.takenFireDamage += 4;
+					enemy.timeInFire = 5;
+				}
+				if (axe.frostEffect == true && enemy.isFrozen == false) {
+					enemy.isFrozen = true;
+					enemy.takenFrozenDamage += 2;
+					enemy.timeInFire = 6;
+				}
+				if (axe.poisonEffect == true && enemy.isPoisoned == false) {
+					enemy.isPoisoned = true;
+					enemy.takenPoisonDamage += 2;
+					enemy.timeIsPoisoned = 10;
+				}
+				}
+				enemy.totalHp -= (player.totalDamage + player.thorns + enemy.totalTakenDamage);
+			}			
+			p.successCrit == true ? player.totalDamage /= 1.5, p.successCrit = false : NULL;
+		}
+
+		else if (hit == '2' && player.shotgunShellsReload > 0) {
+			enemy.totalHp -= player.shotgunDamage;
+			player.hp -= enemy.totalDamage;
+			player.shotgunShellsReload -= 1;
+		}
+
+		else if (hit == '3' && player.shotgunShellsCarry > 0 && player.shotgunShellsReload < 2) {
+			player.shotgunShellsReload += 1;
+			player.shotgunShellsCarry -= 1;
+		}
+
+		else if (hit == '4' && player.healPotion > 0 && player.hp < player.maxHp) {
+			player.hp += player.healPotionEfficient;
+			player.healPotion -= 1;
+		}
+
+		else if (hit == '5' && player.manaPotion > 0 && player.mana < player.maxMana) {
+			player.mana += player.manaPotionEfficient;
+			player.manaPotion -= 1;
+		}
+
+		else if (hit == '6' && timeShield <= 0) {
+			player.hp -= (enemy.totalDamage * player.reistanceShield) / 100;
+			enemy.totalHp -= player.totalDamage;
+			timeShield = 3;
+		}
+
+		else if (hit == '7' && player.mana >= 20 && player.sharpWeapon == false && player.learnedSharpWeapon == true) {
+			player.totalDamage += player.powerOfSharpness;
+			player.mana -= 20;
+			player.sharpWeapon = true;
+		}
+		
+		else if (hit == '8' && player.mana >= 25 && player.Invisibility == false && player.learnedInvisibility == true) {
+			player.mana -= 25;
+			player.Invisibility = true;
+			invisible = player.powerOfInvisibility;
+		}
+		else if (hit == '9') {
+			genParry(pPtr, p.lucky, p.parryChance);
+			p.successParry == true ? enemy.totalHp -= (player.totalDamage * 3), timeParry = 2 : player.hp -= (enemy.totalDamage * 1.5);
+		}
+		else if (hit == '0' && player.randomPotions > 0) {
+			usePotions(pPtr, pEtr);			
+		}
+
+		
+		player.hunger -= 3.5;
+		player.thirsty -= 4.5;
+		player.sleep -= 5.5;
+		if (player.hp <= 0) {
+			gameOver();
+		}
+
+		else if (enemy.totalHp <= 0) {
+			p.howManyHitsAccuracy = 0;
+			checkStatusAfterFight();
+		}
+	} while (true);
+}
+
+void checkStatus() {
+	if(player.strength <= 0) {
+		player.strength = 1;
+	}
+	if (player.totalDamage <= 0) {
+		player.totalDamage = 4;
+	}
+
+	//Bosses
+	if (player.killedEnemies == 6) {
+		player.ratBoss = true;
+	}
+
+	//Check clothes 
+
+	player.resistance = head.resistance + torso.resistance + legs.resistance + shoes.resistance;
+	player.thorns = head.thorns + torso.thorns + legs.thorns + shoes.thorns;
+	player.dodge = head.dodge + torso.dodge + legs.dodge + shoes.dodge;
+
+	//Check enemies
+
+	srand(unsigned(time(0)));
+
+	int enemies = 1 + rand() % 3;
+
+	if (player.savedGuy == true) {
+		enemy.totalHp = 300;
+		enemy.totalDamage = 20;
+		enemy.totalArmor = 15;
+	}
+	else if (player.ratBoss == true) {
+		enemy.totalHp = 150;
+		enemy.totalDamage = 10;
+		enemy.totalArmor = 12;
+	}
+
+	if (enemies == 1) {
+		rat.setStatus(&enemy);
+		player.ratEnemy = true;
+	}
+	else if (enemies == 2) {
+		org.setStatus(&enemy);
+		player.orgEnemy = true;
+	}
+	else if (enemies == 3) {
+		goblin.setStatus(&enemy);
+		player.goblinEnemy = true;
+	}
+	//Check Weapon
+	if (player.currentWeapon == "An Old Sword") {
+		sword.setStatus(&player);
+	}
+
+	else if (player.currentWeapon == "Dagger") {
+		dagger.setStatus(&player);
+	}
+
+	else if (player.currentWeapon == "Machete") {
+		machete.setStatus(&player);
+	}
+
+	else if (player.currentWeapon == "Katana") {
+		katana.setStatus(&player);
+	}
+	else if (player.currentWeapon == "Axe") {
+		axe.setStatus(&player);
+	}
+
+	player.totalDamage = player.strength + player.damage - enemy.totalArmor;
+	enemy.totalDamage = enemy.totalDamage - player.armor - player.resistance;
+
+	if (player.strength < player.requiresStrengthForWeapon) {
+		player.difference = player.requiresStrengthForWeapon - player.strength;
+		player.accuracy = player.maxAccuracy - ((player.difference * 1.5) * 10);
+	}
+	else if (player.strength >= player.requiresStrengthForWeapon) {
+		player.accuracy = 100.0f;
+	}
+	if (player.hardMode == true) {
+		enemy.totalDamage *= 1.5;
+		enemy.totalHp *= 1.5;
+	}
+	//Buffs
+
+	if (player.talisman == true)
+		player.resistance += 2;
+
+	if (player.resistanceRing == true)
+		player.resistance += 2;
+
+	if (player.hunger <= 10) {
+		player.maxHp -= 5;
+		player.strength -= 2;
+	}
+
+	if (player.thirsty <= 10) {
+
+		player.maxHp -= 10;
+		player.strength -= 4;
+	}
+
+	if (player.sleep <= 10) {
+		player.maxHp -= 20;
+		player.strength -= 6;
+	}
+
+	Fight();
+}
+
+void restBonfire() {
+	TPlayer p;
+	PPlayer pPtr = &p;
+	totalEnemy* pEtr = &enemy;
+	int fireDuration = 0;
+	bool fireBurns = false;
+	bool campfire = true;
+	int path = 1 + rand() % 3;
+
+	if (player.tutorialBonfire == true) tutorialBonfire();
+
+	do {
+		system("cls");
+		gotoxy(40, 2); cout << " ---------------------------------------- ";
+		gotoxy(40, 3); cout << " |     Welcome to home, adventurer!     | ";
+		gotoxy(40, 4); cout << " ---------------------------------------- ";
+
+		gotoxy(100, 5); cout << "Your level: " << player.level;
+		gotoxy(100, 6); cout << "---------------";
+		gotoxy(100, 7); cout << "HP: " << player.hp;
+		if (player.talisman == false) {
+			gotoxy(100, 8); cout << "Armor: " << player.armor;
+		}
+		else {
+			gotoxy(100, 8); cout << "Armor: " << player.armor + 1;
+		}
+		gotoxy(100, 9); cout << "Strength: " << player.strength;
+		gotoxy(100, 10); cout << "Mana: " << player.mana;
+		gotoxy(100, 11); cout << "Luck: " << player.lucky;
+		gotoxy(100, 12); cout << "Hunger: " << player.hunger;
+		gotoxy(100, 13); cout << "Thirsty: " << player.thirsty;
+		gotoxy(100, 14); cout << "Sleep: " << player.sleep;
+		gotoxy(100, 15); cout << "Fire: " << fireDuration << " fuel left";
+
+		gotoxy(10, 5); cout << "Debaffs/Baffs: ";
+
+		if (player.hunger <= 10) {
+			gotoxy(10, 6); cout << "Starvation: - 5 to Max Hp; - 2 to Strength ";
+		}
+
+		if (player.thirsty <= 10) {
+			gotoxy(10, 7); cout << "Dehydration: - 10 to Max Hp; - 4 to Strength ";
+		}
+		if (player.sleep <= 10) {
+			gotoxy(10, 8); cout << "Exhausted: - 20 to Max Hp; - 6 to Strength ";
+		}
+		if (player.talisman == true) {
+			gotoxy(10, 9); cout << "Talisman: + 1 to Armor ";
+		}
+
+		gotoxy(40, 16); cout << "Click '1' take a fight";
+
+		if (player.findWizard == true) {
+			gotoxy(40, 17); cout << "Click '2' to go to wizard";
+		}
+		else
+			gotoxy(40, 17); cout << "Click '2' to go to ??????";
+
+		gotoxy(40, 18); cout << "Click '3' to Sleep in a bed";
+
+		if (fireDuration <= 0) {
+			gotoxy(40, 19); cout << "Click '4' to eat raw food";
+		}
+		else {
+			gotoxy(40, 19); cout << "Click '4' to eat  warmed up food";
+		}
+
+		if (fireDuration <= 0) {
+			gotoxy(40, 20); cout << "Click '5' to drink dirty water";
+		}
+		else {
+			gotoxy(40, 20); cout << "Click '5' to drink clean water";
+		}
+		gotoxy(40, 21); cout << "Click '6' to upgrade skills";
+
+		gotoxy(40, 22); cout << "Click '7' to use scrolls ";
+
+		if (player.findAlchemyTable == true) {
+			gotoxy(40, 23); cout << "Click '8' to go to Alchemy table";
+		}
+		else {
+			gotoxy(40, 23); cout << "Click '8' to go to ????????";
+		}
+		gotoxy(40, 24); cout << "Click '9' to warm up";
+
+		if (fireDuration <= 0) {
+			gotoxy(40, 25); cout << "Click '10' to light up a fire";
+		}
+		else if (fireDuration > 0 && fireBurns == true) {
+			gotoxy(40, 25); cout << "Click '10' to add fuel";
+		}
+		gotoxy(40, 26); cout << "Click '11' to go to Farrier: ";
+		gotoxy(40, 27); cout << "Click '12' to open inventory";
+		gotoxy(40, 28); cout << "Click '13' to go to Workbench";
+		gotoxy(40, 29); cout << "Click '14' to search the dungeon";
+		gotoxy(40, 30); cout << "Select option: ";
+
+		cin >> player.answerMain;
+
+		switch (player.answerMain) {
+		case 1:
+			checkStatus();
+			break;
+		case 2:
+			if (player.findWizard == true)
+				Wizard();
+			break;
+
+		case 3:
+			if (player.sleep < 100) {
+				player.sleep = 100;
+				player.hp += 10;
+				gotoxy(40, 30); cout << "Ohhh... good sleep";
+			}
+			else if (player.sleep >= 100) {
+				gotoxy(40, 30); cout << "YOU DO NOT WANT TO SLEEP!";
+			}
+			break;
+		case 4:
+
+			if (player.Meat > 0 && player.hunger < 100 && fireBurns == true) {
+				player.hp += 10;
+				player.hunger += 50;
+				player.Meat -= 1;
+				fireDuration -= 1;
+				gotoxy(40, 30); cout << "Delicious";
+			}
+			else if (player.Meat > 0 && player.hunger < 100 && fireBurns == false) {
+				player.hp += 5;
+				player.hunger += 40;
+				player.Meat -= 1;
+				gotoxy(40, 30); cout << "Disgusting";
+			}
+
+			else if (player.Meat <= 0) {
+				gotoxy(40, 30); cout << "YOU DO NOT HAVE FOOD!";
+			}
+			else if (player.hunger >= 100) {
+				gotoxy(40, 30); cout << "YOU DO NOT WANT TO EAT!";
+			}
+			if (player.hunger > 100) {
+				player.hunger = 100;
+			}
+			break;
+		case 5:
+			if (player.thirsty < 100 && fireBurns == true) {
+
+				player.thirsty = 100;
+				fireDuration -= 1;
+				player.hp += 5;
+				gotoxy(40, 30); cout << "You drank clean water";
+			}
+			else if (player.thirsty < 100 && fireBurns == false) {
+				player.thirsty += 50;
+				player.hp -= 5;
+				gotoxy(40, 30); cout << "You drank dirty water";
+			}
+			else if (player.thirsty >= 100) {
+
+				gotoxy(40, 30); cout << "YOU DO NOT WANT TO  DRINK!";
+			}
+			if (player.thirsty > 100) {
+				player.thirsty = 100;
+			}
+			break;
+		case 6:
+			Skills();
+
+			break;
+		case 7:
+			useScrolls(pPtr, pEtr);
+			break;
+		case 8:
+			if (player.findAlchemyTable == true)
+				AlchemyTable();
+			break;
+		case 9:
+			if (fireDuration > 0) {
+				player.hp += 10;
+				gotoxy(40, 30); cout << "SO WARM AND GOOD!:)";
+				fireDuration -= 1;
+			}
+			else {
+				gotoxy(40, 30); cout << "THE FIRE IS NOT BURNING!";
+			}
+			break;
+		case 10:
+			if (player.fuel > 0) {
+				player.fuel -= 1;
+				fireBurns = true;
+				fireDuration += 1;
+			}
+			else {
+				gotoxy(40, 30); cout << "YOU DO NOT HAVE ANY FUEL!";
+			}
+			break;
+		case 11:
+			eventFarrier();
+			break;
+		case 12:
+			inventory();
+			break;
+		case 13:
+			workBench();
+			break;
+		case 14:
+			player.hunger -= 20;
+			player.thirsty -= 15;
+			player.sleep -= 25;
+			if (path == 1) foundChest();
+			else if (path == 2) foundDoor();
+			else if (path == 3) foundSomething();
+			break;
+		default:
+			gotoxy(40, 30); cout << "INCORRECT NUMBER!";
+			break;
+		}
+		_getche();
+	} while (true);
+}
+
+void workBench() {
+
+	do {
+		system("cls");
+		cout << "\t\t\t\t\t -------------------- ";
+		cout << "\n\t\t\t\t\t |    Workbench     | ";
+		cout << "\n\t\t\t\t\t -------------------- ";
+		cout << "\n\nChoose what weapon do you want to upgrade: ";
+		cout << "\n\nClick '1' to upgrade the sword";
+		if (player.dagger == true) {
+			cout << "\nClick '2' to upgrade the dagger";
+		}
+		if (player.machete == true) {
+			cout << "\nClick '3' to upgrade the machete";
+		}
+		if (player.katana == true) {
+			cout << "\nClick '4' to upgrade the katana";
+		}
+		if (player.axe == true) {
+			cout << "\nClick '5' to upgrade the axe";
+		}
+		cout << "\nClick '0' to leave the Workbench";
+
+		cout << "\n\nYour materials: ";
+		cout << "\n\nTape: " << player.tape;
+		cout << "\nBlade: " << player.blade;
+		cout << "\nWire: " << player.wire;
+		cout << "\nScrap: " << player.scrap;
+		cout << "\n\nUnique materials: ";
+		cout << "\n\nPoison Berries: " << player.poisonBerries;
+		cout << "\nFlint: " << player.flint;
+		cout << "\nCooling Radiator: " << player.coolingRadiator;
+		cout << "\n\nSelect option: ";
+
+		cin >> player.answerMain;
+
+		switch (player.answerMain) {
+		case 1:
+			system("cls");
+			cout << "SWORD(" << "Left slots for upgrading: " << sword.slotsForUpgrade << ")";
+			cout << "\n\nAdd an effect:";
+			if (sword.poisonEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\n\nClick '1' to add a poison damage";
+			}
+			if (sword.electricalEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '2' to add an electrical damage";
+			}
+			if (sword.fireEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '3' to add a fire damage";
+			}
+			if (sword.bleedingEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '4' to add a bleeding damage";
+			}
+			if (sword.frostEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '5' to add a frost damage";
+			}
+			cout << "\n\nSelect option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				if (player.poisonBerries >= 1 && player.scrap >= 3 && player.tape >= 2 && sword.slotsForUpgrade > 0) {
+					sword.poisonEffect = true;
+					player.poisonBerries -= 1;
+					player.scrap -= 3;
+					player.tape -= 2;
+					sword.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a poison effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 2:
+				if (player.wire >= 3 && player.scrap >= 2 && player.tape >= 4 && sword.slotsForUpgrade > 0) {
+					sword.electricalEffect = true;
+					player.wire -= 3;
+					player.scrap -= 2;
+					player.tape -= 4;
+					sword.slotsForUpgrade -= 1;
+					cout << "\n\nYou added an electrical effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 3:
+				if (player.flint >= 1 && player.scrap >= 3 && player.tape >= 1 && sword.slotsForUpgrade > 0) {
+					sword.fireEffect = true;
+					player.flint -= 1;
+					player.scrap -= 3;
+					player.tape -= 1;
+					sword.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a fire effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 4:
+				if (player.blade >= 2 && player.scrap >= 4 && player.tape >= 3 && sword.slotsForUpgrade > 0) {
+					sword.bleedingEffect = true;
+					player.blade -= 2;
+					player.scrap -= 4;
+					player.tape -= 3;
+					sword.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a bleeding effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 5:
+				if (player.coolingRadiator >= 1 && player.scrap >= 3 && player.tape >= 3 && sword.slotsForUpgrade > 0) {
+					sword.frostEffect = true;
+					player.coolingRadiator -= 1;
+					player.scrap -= 3;
+					player.tape -= 3;
+					sword.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a frost effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			default:
+				break;
+			}
+			break;
+		case 2:
+			system("cls");
+			cout << "DAGGER(" << "Left slots for upgrading: " << dagger.slotsForUpgrade << ")";
+			cout << "\n\nAdd an effect:";
+			if (dagger.poisonEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\n\nClick '1' to add a poison damage";
+			}
+			if (dagger.electricalEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '2' to add an electrical damage";
+			}
+			if (dagger.fireEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '3' to add a fire damage";
+			}
+			if (dagger.bleedingEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '4' to add a bleeding damage";
+			}
+			if (dagger.frostEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '5' to add a frost damage";
+			}
+			cout << "\n\nSelect option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				if (player.poisonBerries >= 1 && player.scrap >= 3 && player.tape >= 2 && dagger.slotsForUpgrade > 0) {
+					dagger.poisonEffect = true;
+					player.poisonBerries -= 1;
+					player.scrap -= 3;
+					player.tape -= 2;
+					dagger.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a poison effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 2:
+				if (player.wire >= 3 && player.scrap >= 2 && player.tape >= 4 && dagger.slotsForUpgrade > 0) {
+					dagger.electricalEffect = true;
+					player.wire -= 3;
+					player.scrap -= 2;
+					player.tape -= 4;
+					dagger.slotsForUpgrade -= 1;
+					cout << "\n\nYou added an electrical effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 3:
+				if (player.flint >= 1 && player.scrap >= 3 && player.tape >= 1 && dagger.slotsForUpgrade > 0) {
+					dagger.fireEffect = true;
+					player.flint -= 1;
+					player.scrap -= 3;
+					player.tape -= 1;
+					dagger.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a fire effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 4:
+				if (player.blade >= 2 && player.scrap >= 4 && player.tape >= 3 && dagger.slotsForUpgrade > 0) {
+					dagger.bleedingEffect = true;
+					player.blade -= 2;
+					player.scrap -= 4;
+					player.tape -= 3;
+					dagger.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a bleeding effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 5:
+				if (player.coolingRadiator >= 1 && player.scrap >= 3 && player.tape >= 3 && dagger.slotsForUpgrade > 0) {
+					dagger.frostEffect = true;
+					player.coolingRadiator -= 1;
+					player.scrap -= 3;
+					player.tape -= 3;
+					dagger.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a frost effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			default:
+				break;
+			}
+			break;
+		case 3:
+			system("cls");
+			cout << "MACHETE(" << "Left slots for upgrading: " << machete.slotsForUpgrade << ")";
+			cout << "\n\nAdd an effect:";
+			if (machete.poisonEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\n\nClick '1' to add a poison damage";
+			}
+			if (machete.electricalEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '2' to add an electrical damage";
+			}
+			if (machete.fireEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '3' to add a fire damage";
+			}
+			if (machete.bleedingEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '4' to add a bleeding damage";
+			}
+			if (machete.frostEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '5' to add a frost damage";
+			}
+			cout << "\n\nSelect option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				if (player.poisonBerries >= 1 && player.scrap >= 3 && player.tape >= 2 && machete.slotsForUpgrade > 0) {
+					machete.poisonEffect = true;
+					player.poisonBerries -= 1;
+					player.scrap -= 3;
+					player.tape -= 2;
+					machete.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a poison effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 2:
+				if (player.wire >= 3 && player.scrap >= 2 && player.tape >= 4 && machete.slotsForUpgrade > 0) {
+					machete.electricalEffect = true;
+					player.wire -= 3;
+					player.scrap -= 2;
+					player.tape -= 4;
+					machete.slotsForUpgrade -= 1;
+					cout << "\n\nYou added an electrical effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 3:
+				if (player.flint >= 1 && player.scrap >= 3 && player.tape >= 1 && machete.slotsForUpgrade > 0) {
+					machete.fireEffect = true;
+					player.flint -= 1;
+					player.scrap -= 3;
+					player.tape -= 1;
+					machete.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a fire effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 4:
+				if (player.blade >= 2 && player.scrap >= 4 && player.tape >= 3 && machete.slotsForUpgrade > 0) {
+					machete.bleedingEffect = true;
+					player.blade -= 2;
+					player.scrap -= 4;
+					player.tape -= 3;
+					machete.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a bleeding effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 5:
+				if (player.coolingRadiator >= 1 && player.scrap >= 3 && player.tape >= 3 && machete.slotsForUpgrade > 0) {
+					machete.frostEffect = true;
+					player.coolingRadiator -= 1;
+					player.scrap -= 3;
+					player.tape -= 3;
+					machete.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a frost effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			default:
+				break;
+			}
+			break;
+		case 4:
+			system("cls");
+			cout << "KATANA(" << "Left slots for upgrading: " << katana.slotsForUpgrade << ")";
+			cout << "\n\nAdd an effect:";
+			if (katana.poisonEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\n\nClick '1' to add a poison damage";
+			}
+			if (katana.electricalEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '2' to add an electrical damage";
+			}
+			if (katana.fireEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '3' to add a fire damage";
+			}
+			if (katana.bleedingEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '4' to add a bleeding damage";
+			}
+			if (katana.frostEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '5' to add a frost damage";
+			}
+			cout << "\n\nSelect option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				if (player.poisonBerries >= 1 && player.scrap >= 3 && player.tape >= 2 && katana.slotsForUpgrade > 0) {
+					katana.poisonEffect = true;
+					player.poisonBerries -= 1;
+					player.scrap -= 3;
+					player.tape -= 2;
+					katana.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a poison effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 2:
+				if (player.wire >= 3 && player.scrap >= 2 && player.tape >= 4 && katana.slotsForUpgrade > 0) {
+					katana.electricalEffect = true;
+					player.wire -= 3;
+					player.scrap -= 2;
+					player.tape -= 4;
+					katana.slotsForUpgrade -= 1;
+					cout << "\n\nYou added an electrical effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 3:
+				if (player.flint >= 1 && player.scrap >= 3 && player.tape >= 1 && katana.slotsForUpgrade > 0) {
+					katana.fireEffect = true;
+					player.flint -= 1;
+					player.scrap -= 3;
+					player.tape -= 1;
+					katana.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a fire effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 4:
+				if (player.blade >= 2 && player.scrap >= 4 && player.tape >= 3 && katana.slotsForUpgrade > 0) {
+					katana.bleedingEffect = true;
+					player.blade -= 2;
+					player.scrap -= 4;
+					player.tape -= 3;
+					katana.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a bleeding effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 5:
+				if (player.coolingRadiator >= 1 && player.scrap >= 3 && player.tape >= 3 && katana.slotsForUpgrade > 0) {
+					katana.frostEffect = true;
+					player.coolingRadiator -= 1;
+					player.scrap -= 3;
+					player.tape -= 3;
+					katana.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a frost effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			default:
+				break;
+			}
+			break;
+		case 5:
+			system("cls");
+			cout << "AXE(" << "Left slots for upgrading: " << axe.slotsForUpgrade << ")";
+			cout << "\n\nAdd an effect:";
+			if (axe.poisonEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\n\nClick '1' to add a poison damage";
+			}
+			if (axe.electricalEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '2' to add an electrical damage";
+			}
+			if (axe.fireEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '3' to add a fire damage";
+			}
+			if (axe.bleedingEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '4' to add a bleeding damage";
+			}
+			if (axe.frostEffect == true) {
+				cout << "\nOBTAINED EFFECT!";
+			}
+			else {
+				cout << "\nClick '5' to add a frost damage";
+			}
+			cout << "\n\nSelect option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				if (player.poisonBerries >= 1 && player.scrap >= 3 && player.tape >= 2 && axe.slotsForUpgrade > 0) {
+					axe.poisonEffect = true;
+					player.poisonBerries -= 1;
+					player.scrap -= 3;
+					player.tape -= 2;
+					axe.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a poison effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 2:
+				if (player.wire >= 3 && player.scrap >= 2 && player.tape >= 4 && axe.slotsForUpgrade > 0) {
+					axe.electricalEffect = true;
+					player.wire -= 3;
+					player.scrap -= 2;
+					player.tape -= 4;
+					axe.slotsForUpgrade -= 1;
+					cout << "\n\nYou added an electrical effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 3:
+				if (player.flint >= 1 && player.scrap >= 3 && player.tape >= 1 && axe.slotsForUpgrade > 0) {
+					axe.fireEffect = true;
+					player.flint -= 1;
+					player.scrap -= 3;
+					player.tape -= 1;
+					axe.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a fire effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 4:
+				if (player.blade >= 2 && player.scrap >= 4 && player.tape >= 3 && axe.slotsForUpgrade > 0) {
+					axe.bleedingEffect = true;
+					player.blade -= 2;
+					player.scrap -= 4;
+					player.tape -= 3;
+					axe.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a bleeding effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			case 5:
+				if (player.coolingRadiator >= 1 && player.scrap >= 3 && player.tape >= 3 && axe.slotsForUpgrade > 0) {
+					axe.frostEffect = true;
+					player.coolingRadiator -= 1;
+					player.scrap -= 3;
+					player.tape -= 3;
+					axe.slotsForUpgrade -= 1;
+					cout << "\n\nYou added a frost effect!";
+				}
+				else {
+					cout << "\n\nYou don't have enough materials!";
+				}
+				break;
+			default:
+				break;				
+			}
+			break;
+		case 0:
+			restBonfire();
+			break;
+		default:
+			cout << "\n\nINCORRECT NUMBER!";
+			break;		
+		}
+		_getche();
+	} while (true);
+}
+
+void checkStatusAfterFight() {
+	system("cls");
+	player.fight = false;
+
+	int something = 0;
+	int range = 100 / player.lucky - player.killedEnemies;
+
+	vector <int> luck(range);
+
+	srand(unsigned(time(0)));
+
+	int cell = 0 + rand() % range;
+
+	luck.at(cell) = 1;
+
+	if (binary_search(luck.begin(), luck.end(), 1)) {
+		player.getSomething = true;
+	}
+
+	if (player.ratBoss == true) {
+		cout << "YOU KILLED THE KING RAT!!";
+		cout << "\nYOUR AWARD:";
+		cout << "\n\nExperience: + 10";
+		cout << "\nGolds: + 300";
+		cout << "\nSkills: + 1";
+		player.experience += 10;
+		player.golds += 300;
+		player.skills += 1;
+		player.ratBoss = false;
+	}
+
+	else if (player.ratEnemy == true) {
+		cout << "YOU KILLED THE RAT!!";
+		cout << "\nYOUR AWARD:";
+		cout << "\n\nExperience: + 3";
+		cout << "\nGolds: + 20";
+		cout << "\nRaw Meat: +1";
+		player.Meat += 1;
+		player.experience += 3;
+		player.golds += 20;
+		if (player.sideQuestSkinRatAccept == true && player.ratEnemy == true && player.SkinRat < 5) {
+			player.SkinRat += 1;
+			cout << "\nSkin Rat: + 1";
+		}
+
+	}
+
+	else if (player.orgEnemy == true) {
+		cout << "YOU KILLED THE ORG!!";
+		cout << "\nYOUR AWARD:";
+		cout << "\n\nExperience: + 6";
+		cout << "\nGolds: + 100";
+		player.experience += 6;
+		player.golds += 100;
+	}
+
+	else if (player.goblinEnemy == true) {
+		cout << "YOU KILLED THE GOBLIN!!";
+		cout << "\n\nYOUR AWARD:";
+		cout << "\nExperience: + 2";
+		cout << "\nGolds: + 60";
+		player.experience += 2;
+		player.golds += 60;
+	}
+	else if (player.savedGuy == true) {
+		cout << "YOU KILLED THE THING!!";
+		cout << "\nYOUR AWARD:";
+		cout << "\n\nExperience: + 10";
+		cout << "\nGolds: +500";
+		cout << "\nSkills: + 1";
+		player.experience += 10;
+		player.golds += 500;
+		player.skills += 1;
+	}
+
+	if (player.getSomething == true) {
+		srand(unsigned(time(0)));
+
+		something = 1 + rand() % 6;
+	}
+
+	if (something == 1) {
+		player.healPotion += 1;
+		cout << "\nHeal potion: +1";
+
+	}
+	else if (something == 2) {
+		player.Meat += 1;
+		cout << "\nRaw Meat: +1";
+	}
+	else if (something == 3) {
+		player.manaPotion += 1;
+		cout << "\nMana Potion: +1";
+	}
+	else if (something == 4) {
+		player.fuel += 2;
+		cout << "\nFuel for bonfire: +2";
+	}
+	else if (something == 5) {
+		player.rockUpgrade += 5;
+		cout << "\nRock: +5";
+	}
+
+	player.getSomething = false;
+
+
+	srand(unsigned(time(0)));
+
+	int scrap = 1 + rand() % 5;
+	int blade = 1 + rand() % 5;
+	int tape = 1 + rand() % 5;
+	int wire = 1 + rand() % 5;
+	int rock = 1 + rand() % 10;
+	int raggedPants = 1 + rand() % 3;
+	int raggedShoes = 1 + rand() % 3;
+	int thornArmorHead = 1 + rand() % 100;
+	int thornArmorTorso = 1 + rand() % 200;
+	int thornArmorLegs = 1 + rand() % 150;
+	int thornArmorShoes = 1 + rand() % 100;
+
+
+	if (scrap == 3) {
+		cout << "\nScrap: +1";
+		player.scrap += 1;
+	}
+	if (blade == 4) {
+		cout << "\nBlade: +1";
+		player.blade += 1;
+	}
+	if (tape == 1) {
+		cout << "\nTape: +1";
+		player.tape += 1;
+	}
+	if (scrap == 3) {
+		cout << "\nWire: +1";
+		player.wire += 1;
+	}
+	if (rock == 6) {
+		cout << "\nRock: +2";
+		player.rockUpgrade += 2;
+	}
+
+	if (raggedShoes == 2) {
+		cout << "\n Ragged Shoes +1";
+		player.raggedShoes = true;
+	}
+
+	if (raggedPants == 2) {
+		cout << "\n Ragged Pants +1";
+		player.raggedPants = true;
+	}
+
+	if (thornArmorHead == 15) {
+		cout << "\n Thorn armor(head) +1";
+		player.thornyArmorHead = true;
+	}
+	if (thornArmorTorso == 69) {
+		cout << "\n Thorn armor(torso) +1";
+		player.thornyArmorTorso = true;
+	}
+	if (thornArmorLegs == 82) {
+		cout << "\n Thorn armor(legs) +1";
+		player.thornyArmorLegs = true;
+	}
+	if (thornArmorShoes == 47) {
+		cout << "\n Thorn armor(shoes) +1";
+		player.thornyArmorShoes = true;
+	}
+
+	if (player.experience >= 10) {
+		player.level += 1;
+		player.skills += 1;
+		player.maxHp += 5;
+		player.hp = player.maxHp;
+		player.experience %= 10;
+		cout << "\nNEW LEVEL!!!: +1 skill";
+	}
+
+	if (player.level == player.newStage) {
+		player.strength += 1;
+		player.armor += 1;
+		player.shotgunDamage += 3;
+		player.newStage += 3;
+		rat.nextStage();
+		org.nextStage();
+		goblin.nextStage();
+	}
+
+	player.orgEnemy = false;
+	player.ratEnemy = false;
+	player.goblinEnemy = false;
+
+	if (player.hunger < 0) {
+		player.hunger = 0;
+	}
+	if (player.thirsty < 0) {
+		player.thirsty = 0;
+	}
+	if (player.sleep < 0) {
+		player.sleep = 0;
+	}
+	if (player.strength < 0) {
+		player.strength = 1;
+	}
+	player.killedEnemies += 1;
+	player.sharpWeapon = false;
+
+	player.strength += player.strengthMinus;
+	player.armor += player.armorMinus;
+	player.armorMinus = 0;
+	player.strengthMinus = 0;
+	_getche();
+	if (player.savedGuy == true) {
+		eventFarrier();
+	}
+	else {
+		restBonfire();
+	}
+}
+
+void inventory() {
+
+	system("cls");
+
+	gotoxy(10, 3); cout << "Your inventory: ";
+
+	gotoxy(85, 3); cout << "Your clothes(Resistance " << player.resistance << ")";
+	
+	gotoxy(90, 6); cout << "Head: " << player.currentHeadArmor;
+	
+	gotoxy(90, 8); cout << "Torso: " << player.currentTorsoArmor;
+	
+	gotoxy(90, 10); cout << "Legs: " << player.currentLegsArmor; 
+	
+	gotoxy(90, 12); cout << "Shoes: " << player.currentShoesArmor;
+	
+
+	gotoxy(85, 16); cout << "Your weapon(Damage " << player.damage << ")";
+	gotoxy(85, 18); cout << "Current weapon: " << player.currentWeapon;
+
+	gotoxy(10, 5); cout << "Heal potions: " << player.healPotion;
+	gotoxy(10, 6); cout << "Mana otions: " << player.manaPotion;
+	gotoxy(10, 7); cout << "Fuel: " << player.fuel;
+	gotoxy(10, 8); cout << "Golds: " << player.golds;
+	gotoxy(10, 9); cout << "Meat: " << player.Meat;
+	gotoxy(10, 12); cout << "Tape: " << player.tape;
+	gotoxy(10, 13); cout << "Wire: " << player.wire;
+	gotoxy(10, 14); cout << "Blade: " << player.blade;
+	gotoxy(10, 15); cout << "Scrap: " << player.scrap;
+	gotoxy(10, 17); cout << "Click '1' to change your clothes";
+	gotoxy(10, 18); cout << "Click '2' to change your weapon";
+	gotoxy(10, 19); cout << "Click '3' to change your shield";
+	gotoxy(10, 20); cout << "Click any number to exit";
+	gotoxy(10, 22); cout << "Select option: ";
+
+	cin >> player.answerMain;
+
+	if (player.answerMain == 1) changeClothes();
+	else if (player.answerMain == 2) changeWeapon();
+	else if (player.answerMain == 3) changeShield();
+	else restBonfire();
+}
+
+void changeClothes() {
+	system("cls");
+	int answer;
+	vector<string>armor = {"Rags"};
+	vector<string>::iterator it;
+	cout << "Choose the part of body";
+	cout << "\nClick '1' to choose head";
+	cout << "\nClick '2' to choose torso";
+	cout << "\nClick '3' to choose legs";
+	cout << "\nClick '4' to choose shoes";
+	cout << "\n\nSelect option: ";
+	cin >> player.answerMain;
+	if (player.answerMain == 1) {
+
+		if (player.steelHelmet == true) {
+			armor.push_back("Steel Helmet");
+		}
+		if (player.ironHelmet == true) {
+			armor.push_back("Iron Helmet");
+		}
+		if (player.thornyArmorHead == true) {
+			armor.push_back("Thorny Armor");
+		}
+	}
+	else if (player.answerMain == 2) {
+
+		if (player.leatherJacket == true) {
+			armor.push_back("Leather Jacket");
+		}
+		if (player.ironArmorTorso == true) {
+			armor.push_back("Iron Armor");
+		}
+		if (player.thornyArmorTorso == true) {
+			armor.push_back("Thorny Armor");
+		}
+	}
+	else if (player.answerMain == 3) {
+
+		if (player.raggedPants == true) {
+			armor.push_back("Ragged Pants");
+		}
+		if (player.leatherPants == true) {
+			armor.push_back("Leather Pants");
+		}
+		if (player.ironArmorLegs == true) {
+			armor.push_back("Iron Armor");
+		}
+		if (player.thornyArmorLegs == true) {
+			armor.push_back("Thorny Armor");
+		}
+	}
+	else if (player.answerMain == 4) {
+
+		if (player.raggedShoes == true) {
+			armor.push_back("Ragged Shoes");
+		}
+		if (player.leatherShoes == true) {
+			armor.push_back("Leather Shoes");
+		}
+		if (player.ironArmorShoes == true) {
+			armor.push_back("Iron Armor");
+		}
+		if (player.thornyArmorShoes == true) {
+			armor.push_back("Thorny Armor");
+		}
+	}
+	it = armor.begin();
+	do {
+		system("cls");		
+			cout << "\n\nClick '1' to see next item" << endl;
+			cout << "Click '2' to see previous item" << endl;
+			cout << "Click '3' to use the current item" << endl;
+			cout << "Click '0' to exit";
+			cout << "\n\nCurrent item: " << *it;
+			cout << "\n\nSelect option: ";
+			answer = _getche();
+
+			if (answer == '0') {
+				armor.clear();
+				inventory();
+			}
+
+			else if (answer == '1') {
+
+				if (it == armor.end() - 1) {
+					cout << "\n\nYou have reached the end!";
+					_getche();
+				}
+				else {
+					it++;			
+					if (player.answerMain == 1) {
+						player.currentHeadArmor = *it;
+					}
+					else if (player.answerMain == 2) {
+						player.currentTorsoArmor = *it;
+					}
+					else if (player.answerMain == 3) {
+						player.currentLegsArmor = *it;
+					}
+					else if (player.answerMain == 4) {
+						player.currentShoesArmor = *it;
+					}
+				}
+			}
+
+			else if (answer == '2') {
+
+				if (it == armor.begin()) {
+					cout << "\n\nYou have reached the beginning!";
+					_getche();
+				}
+				else {
+					it--;				
+					if (player.answerMain == 1) {
+						player.currentHeadArmor = *it;
+					}
+					else if (player.answerMain == 2) {
+						player.currentTorsoArmor = *it;
+					}
+					else if (player.answerMain == 3) {
+						player.currentLegsArmor = *it;
+					}
+					else if (player.answerMain == 4) {
+						player.currentShoesArmor = *it;
+					}
+				}
+			}
+
+			else if (answer == '3') {
+
+				//Head
+
+				if (player.currentHeadArmor == "Rags" && player.answerMain == 1) {					
+					cout << "\n\nYou put rags on your head";
+				}
+				else if (player.currentHeadArmor == "Steel Helmet" && player.answerMain == 1) {
+					head.steelHelmet();
+					cout << "\n\nYou put a steel helmet on your head";
+				}
+
+				else if (player.currentHeadArmor == "Iron Helmet" && player.answerMain == 1) {
+					head.ironHelmet();
+					cout << "\n\nYou put an iron helmet on your head";
+				}
+				else if (player.currentHeadArmor == "Thorny Armor" && player.answerMain == 1) {
+					head.thornyArmor();
+					cout << "\n\nYou put a thorny armor on your head";
+				}
+				
+				//Torso
+
+				if (player.currentTorsoArmor == "Rags" && player.answerMain == 2) {
+					cout << "\n\nYou put on a rags";
+				}
+			 
+				else if (player.currentTorsoArmor == "Leather Jacket" && player.answerMain == 2) {
+					torso.leatherJacket();
+					cout << "\n\nYou put on a leather jacket";
+				}
+				else if (player.currentTorsoArmor == "Iron Armor" && player.answerMain == 2) {
+					torso.ironArmor();
+					cout << "\n\nYou put on a an iron armor";
+				}
+
+				else if (player.currentTorsoArmor == "Thorny Armor" && player.answerMain == 2) {
+					torso.thornyArmor();
+					cout << "\n\nYou put on a thorny armor";
+				}
+			
+				//Legs
+
+				if (player.currentLegsArmor == "Rags" && player.answerMain == 3) {
+					cout << "\n\nYou put on a rags";
+				}
+				else if (player.currentLegsArmor == "Ragged Pants" && player.answerMain == 3) {
+					legs.raggedPants();
+					cout << "\n\nYou put on ragged pants";
+				}
+				else if (player.currentLegsArmor == "Leather Pants" && player.answerMain == 3) {
+					legs.leatherPants();
+					cout << "\n\nYou put on leather pants";
+				}
+				else if (player.currentLegsArmor == "Iron Pants" && player.answerMain == 3) {
+					legs.ironArmor();
+					cout << "\n\nYou put on iron pants";
+				}
+
+				else if (player.currentLegsArmor == "Thorny Armor" && player.answerMain == 3) {
+					legs.thornyArmor();
+					cout << "\n\nYou put on a thorny armor";
+				}
+
+				
+				//Shoes
+
+				if (player.currentShoesArmor == "Rags" && player.answerMain == 4) {
+					cout << "\n\nYou put on a rags";
+				}
+				else if (player.currentShoesArmor == "Ragged Shoes" && player.answerMain == 4) {
+					shoes.raggedShoes();
+					cout << "\n\nYou put on ragged shoes";
+				}
+				else if (player.currentShoesArmor == "Leather Shoes" && player.answerMain == 4) {
+					shoes.leatherShoes();
+					cout << "\n\nYou put on leather shoes";
+				}
+				else if (player.currentShoesArmor == "Iron Shoes" && player.answerMain == 4) {
+					shoes.ironArmor();
+					cout << "\n\nYou put on iron shoes";
+				}
+
+				else if (player.currentShoesArmor == "Thorny Armor" && player.answerMain == 4) {
+					shoes.thornyArmor();
+					cout << "\n\nYou put on a thorny armor";
+				}
+				
+				_getche();
+			}
+		} while (true);		
+	} 
+
+void changeWeapon() {
+	vector<string>weapon = { "An Old Sword" };
+	if (player.dagger == true) {
+		weapon.push_back("Dagger");
+	}
+	if (player.machete == true) {
+		weapon.push_back("Machete)");
+	}
+	if (player.katana == true) {
+		weapon.push_back("Katana");
+	}
+	if (player.axe == true) {
+		weapon.push_back("Axe");
+	}
+		
+	vector<string>::iterator it;
+	it =weapon.begin();
+	do {
+		system("cls");
+		cout << "Your weapons: ";
+		cout << "\n\nClick '1' to see next item" << endl;
+		cout << "Click '2' to see previous item" << endl;
+		cout << "Click '3' to use the current item" << endl;
+		cout << "Click '0' to exit";
+		cout << "\n\nCurrent item: " << *it;
+		cout << "\n\nSelect option: ";
+		int answer = _getche();
+
+		if (answer == '0') {
+			weapon.clear();
+			inventory();
+		}
+
+
+		else if (answer == '1') {
+
+			if (it == weapon.end() - 1) {
+				cout << "\n\nYou have reached the end!";
+				_getche();
+			}
+			else {
+				it++;				
+				player.currentWeapon = *it;
+			}
+		}
+
+		else if (answer == '2') {
+
+			if (it == weapon.begin()) {
+				cout << "\n\nYou have reached the beginning!";
+				_getche();
+			}
+			else {
+				it--;				
+				player.currentWeapon = *it;
+			}
+		}
+		else if (answer == '3') {
+
+			if (player.currentWeapon == "An Old Sword") {
+				sword.setStatus(&player);
+				cout << "\n\nYou took 'An Old Sword' in your hands";
+			}
+
+			else if (player.currentWeapon == "Dagger") {
+				dagger.setStatus(&player);
+				cout << "\n\nYou took 'Dagger' in your hands";
+			}
+
+			else if (player.currentWeapon == "Machete") {
+				machete.setStatus(&player);
+				cout << "\n\nYou took 'Machete' in your hands";
+			}
+
+			else if (player.currentWeapon == "Katana") {
+				katana.setStatus(&player);
+				cout << "\n\nYou took 'Katana' in your hands";
+			}
+			else if (player.currentWeapon == "Axe") {
+				axe.setStatus(&player);
+				cout << "\n\nYou took 'Axe' in your hands";
+			}
+			_getche();
+		}
+	} while (true);
+}
+
+void changeShield() {
+	vector<string>shield = {};
+	vector<string>::iterator it;
+
+	if (player.woodShield == true) {
+		shield.push_back("Wood Shield");
+	}
+
+	it = shield.begin();
+	do {
+		system("cls");
+		cout << "Your weapons: ";
+		cout << "\n\nClick '1' to see next item" << endl;
+		cout << "Click '2' to see previous item" << endl;
+		cout << "Click '3' to use the current item" << endl;
+		cout << "Click '0' to exit";
+		cout << "\n\nCurrent item: " << *it;
+		cout << "\n\nSelect option: ";
+		int answer = _getche();
+
+		if (answer == '0') {
+			shield.clear();
+			inventory();
+		}
+
+
+		else if (answer == '1') {
+
+			if (it == shield.end() - 1) {
+				cout << "\n\nYou have reached the end!";
+				_getche();
+			}
+			else {
+				it++;
+				player.currentShield = *it;
+			}
+		}
+
+		else if (answer == '2') {
+
+			if (it == shield.begin()) {
+				cout << "\n\nYou have reached the beginning!";
+				_getche();
+			}
+			else {
+				it--;
+				player.currentShield = *it;
+			}
+		}
+		else if (answer == '3') {
+
+			if (player.currentShield == "Wood Shield") {
+				wShield.changeStatus(&player);
+				cout << "\n\nYou took a wood shield in your hands";
+			}			
+			_getche();
+		}
+	} while (true);
+}
+
+void AlchemyTable() {
+	system("cls");
+	cout << "Here, you can create new potions";
+	cout << "\nDo you want to create a potion?";
+	cout << "\nClick '1' to create (To make one potion you need: 1 meat, 2 fuel, 2 scrap, 1 tape, 1 wire";
+	cout << "\nClick '2' to leave";
+	cout << "\n\nSelect option:";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		system("cls");
+		if (player.Meat >= 1 && player.fuel >= 2 && player.scrap >= 2 && player.tape >= 1 && player.wire >= 1) {
+			player.randomPotions += 1;
+			player.Meat -= 1;
+			player.fuel -= 2;
+			player.scrap -= 2;
+			player.tape -= 1;
+			player.wire -= 1;
+		}
+		else {
+			cout << "\n\nYou do not have eniugh materials!";
+		}
+		_getche();
+		break;
+	case 2:
+		restBonfire();
+		break;
+	default:
+		restBonfire();
+		break;
+	}
+
+}
+
+void Wizard() {
+	system("cls");
+	cout << "-Wizard: Hello, my friend thanks for helping me";
+	cout << "\n-Wizard: What do you want to learn today?";
+
+
+	if (player.learnedSharpWeapon == false)
+		cout << "\n\nClick '1' to learn 'Sharp weapon' (you can sharp your weapon during the fight, it will increase your damage) - 500 golds";
+
+	
+	if (player.learnedInvisibility == false)
+		cout << "\n\nClick '2' to learn 'Invisibility' (you can become invisible during the fight) - 1500 golds";
+
+	if (player.learnedSharpWeapon == true&& player.learnedInvisibility == true)
+		cout << "\n\n-Wizard: Seems like you have learned everything)";
+
+	cout << "\n\nClick '0' to leave";
+	cout << "\n\nSelect option: ";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 0:
+		restBonfire();
+		break;
+	case 1:
+		if (player.learnedSharpWeapon == false && player.golds >= 500) {
+			player.golds -= 500;
+			player.learnedSharpWeapon = true;
+			cout << "\n\nYou learned 'Sharp weapon'";
+		}
+		break;
+	case 2:
+		if (player.learnedInvisibility == false && player.golds >= 1500) {
+			player.golds -= 1500;
+			player.learnedInvisibility = true;
+		}
+	default:
+		Wizard();
+		break;
+	}
+	_getche();
+	restBonfire();
+}
+
+void tutorialBonfire() {
+	system("cls");
+	cout << "\nBonfire:";
+	cout << "\n\nBonfire is your home place where you can rest,";
+	cout << "\nUpgrade weapons, eat, drink and so on.";
+	cout << "\n\nAs you will see the fire is not lighting";
+	cout << "\nTo light it up you have to find fuel.";
+	cout << "\n\nWhen the fire is lighting you can cook food, boil water";
+	cout << "\nIf the fire is not lighting and you do not have fuel to light it";
+	cout << "\nYou got to drink dirty water and eat raw food";
+	cout << "\nAlso you can warm up yourself near the fire";
+	cout << "\nEach use of campfire costs one fuel.";
+	cout << "\n\n Click to continie";
+	player.tutorialBonfire = false;
+	_getche();
+	restBonfire();
+}
+
+void foundDoor() {
+
+	system("cls");
+	srand(unsigned(time(0)));
+	int lucky = 0 + rand() % 10;;
+	int event = 0 + rand() % 6;
+	cout << "You started to poking around..";
+	cout << "\n -You: Jesus, this place looks so scary";
+	cout << "\n Suddenly you saw an old door which";
+	cout << "\n -You: What.. a door?";
+	int openDoor = 0 + rand() % 100;
+	cout << "\n You came closer and tried to open it.. ";
+
+	if (pow(player.lucky, 2) > openDoor) {
+		cout << "\n -You: Yes it was not closed";
+		cout << "\n You came in";
+		goto opened;
+	}
+	else {
+		cout << "\n -You: Shit it needs a key";
+		if (player.keys > 0) {
+			cout << "\n\nSeems like You can use a key which you found in the dungeon early";
+			cout << "\nDo you want to use it?";
+			cout << "\n\n Click '1' to use a key";
+			cout << "\n Click '2' to leave";
+			cout << "\n\nSelect option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain)
+			{
+			case 1:
+				cout << "\n-You: Okay, let's see if I can open it";
+				player.keys -= 1;
+			opened:;
+				system("cls");
+				cout << "\n....";
+				cout << "\n-You: Yes I opened the door!";
+				cout << "\n You came in";
+
+				if (event == 1) {
+					cout << "\n\nYou see something lies on the floor";
+					cout << "\n You came closer";
+
+					int getSomething = 0 + rand() % 5;
+
+					if (getSomething == 1) {
+						cout << "\nThis is the bag with money!";
+						player.golds += 500;
+						cout << "\n\n You found 500 golds";
+					}
+					else if (getSomething == 2) {
+						cout << "\nThis is the gold key!";
+						player.goldKeys += 1;
+						cout << "\n\n You found 1 key";
+					}
+					else if (getSomething == 3) {
+						cout << "\nThis is the logs!";
+						player.fuel += 5;
+						cout << "\n\n You found 5 fuel";
+					}
+					else if (getSomething == 4) {
+						cout << "\nThis is the ring!";
+						player.recoveryRing = true;
+						cout << "\n\n You found recovery ring";
+					}
+					else if (getSomething == 5) {
+						cout << "\nThis is the ring!";
+						player.resistanceRing = true;
+						cout << "\n\n You found resistance ring";
+					}
+				}
+
+				else if (event == 2) {
+					cout << "You see something is crying in the corner";
+					cout << "\nYou came closer";
+					cout << "\nThis is not the human";
+					cout << "\nIt stopped crying";
+					cout << "\nIt turned its head in your direction";
+					cout << "\n-You: Jesus";
+
+					if (player.lucky > lucky) {
+						cout << "\nYou  run away from that thing!";
+					}
+					else {
+						cout << "\nThis thing jumped on you";
+						cout << "\nYou started to hit it with your weapon";
+						cout << "\nYou killed it but it bit you a few times";
+						cout << "\nYou lost 50 hp";
+						player.hp -= 50;
+						if (player.hp <= 0) gameOver();
+
+					}
+				}
+				else if (event == 3) {
+
+					if (player.bloodingGuy == false) {
+						bleedingGuy();
+					}
+					else {
+						cout << "\nAfter searching the whole room you did not find anything(";
+					}
+				}
+				else if (event == 4) {
+					if (player.eventRock == false) {
+						eventRock();
+					}
+					else if (player.findWizard == false) {
+						cout << "\nYou see an old man";
+						cout << "\nYou came closer....";
+						cout << "\nYou see that he needs help";
+						cout << "\nYou gave him a food and he ate it";
+						cout << "\n-Wizard: Thanks you, adventure, I am the wizard and I can help you to learn the magic";
+						cout << "\n\nNow you can visit him anytime";
+						player.findWizard = true;
+					}
+					else {
+						cout << "\nYou see the bag with money!";
+						player.golds += 500;
+						cout << "\n\n You found 500 golds";
+					}
+				}
+				else if (event == 5) {
+					cout << "\nYou see another door in this room";
+					cout << "\nYou came closer";
+					cout << "\n-You: This door looks really strange";
+					if (player.keyForAlchemyTable == true) {
+						cout << "\n-You: I think I can open it";
+						cout << "\n.....";
+						cout << "\n-You: Yes!";
+						cout << "\n-You: Wow, this looks like Alchemy room";
+						cout << "\nYou unlocked Alchemy Room!";
+						player.findAlchemyTable = true;
+					}
+					else {
+						cout << "\n\n -You: Seems like I can not do anything so I going to come back to campfire";
+						_getche();
+						restBonfire();
+						break;
+					}
+				}
+				break;
+
+			default:
+				cout << "\n\n -You: Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			}
+		}
+		else {
+			cout << "\n\n -You: Seems like I can not do anything so I going to come back to campfire";
+			_getche();
+			restBonfire();
+		}
+	}
+	_getche();
+	restBonfire();
+}
+
+void foundChest() {
+	system("cls");
+	cout << "You found the chest";
+	cout << "\nYou came closer...";
+	int material = 1 + rand() % 4;
+	int getSomething = 1 + rand() % 5;
+	if (material == 1) {
+		cout << "\nThis is the steel chest";
+		cout << "\nThis is the silver chest";
+		cout << "\nIt requires the silver key";
+		if (player.silverKeys > 0) {
+			cout << "\n\n- You: seems like I can open it ";
+			cout << "\n\nClick '1' to open it";
+			cout << "\nClick '2' to leave";
+			cout << "\n\nSelect the option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				cout << "\n\n-You: Yes I opened it";
+				cout << "\n-You: What have we here?";
+				if (getSomething == 1) {
+					cout << "\n-You: Oh this is the green potion";
+					cout << "\n-You: I hope this is not the poison or something";
+					player.randomPotions += 1;
+					cout << "\n\nYou got the red potion";
+				}
+				else if (getSomething == 2) {
+					cout << "\n-You: I see the strange key";
+					player.keyForAlchemyTable = true;
+					cout << "\n\nYou got strange key";
+				}
+				else if (getSomething == 3) {
+					cout << "\n-You: Wow this some heal potions";
+					player.healPotion += 3;
+					cout << "\n\nYou got 3 potions";
+				}
+				else if (getSomething == 4) {
+					cout << "\n-You: That's a lot of gold";
+					player.golds += 500;
+					cout << "\n\nYou got 500 golds";
+				}
+				else if (getSomething == 5) {
+					cout << "\n-You: I see rocks for farrier";
+					player.rockUpgrade += 5;
+					cout << "\n\n-You: You got 5 rocks of upgrade";
+				}
+				_getche();
+				break;
+			case 2:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			default:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			}
+		}
+		else {
+			cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+			_getche();
+			restBonfire();
+		}
+	}
+	else if (material == 2) {
+		cout << "\nThis is the bronze chest";
+		cout << "\nThis is the silver chest";
+		cout << "\nIt requires the silver key";
+		if (player.silverKeys > 0) {
+			cout << "\n\n- You: seems like I can open it ";
+			cout << "\n\nClick '1' to open it";
+			cout << "\nClick '2' to leave";
+			cout << "\n\nSelect the option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				cout << "\n\n-You: Yes I opened it";
+				cout << "\n-You: What have we here?";
+				if (getSomething == 1) {
+					cout << "\n-You: Oh this is the green potion";
+					cout << "\n-You: I hope this is not the poison or something";
+					player.randomPotions += 1;
+					cout << "\n\nYou got the red potion";
+
+				}
+				else if (getSomething == 2) {
+					cout << "\n-You: I see the strange key";
+					player.keyForAlchemyTable = true;
+					cout << "\n\nYou got strange key";
+				}
+				else if (getSomething == 3) {
+					cout << "\n-You: Wow this some heal potions";
+					player.healPotion += 3;
+					cout << "\n\nYou got 3 potions";
+				}
+				else if (getSomething == 4) {
+					cout << "\n-You: That's a lot of gold";
+					player.golds += 500;
+					cout << "\n\nYou got 500 golds";
+				}
+				else if (getSomething == 5) {
+					cout << "\n-You: I see rocks for farrier";
+					player.rockUpgrade += 5;
+					cout << "\n\n-You: You got 5 rocks of upgrade";
+				}
+				_getche();
+				break;
+			case 2:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			default:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			}
+		}
+		else {
+			cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+			_getche();
+			restBonfire();
+		}
+	}
+	else if (material == 3) {
+		cout << "\nThis is the silver chest";
+		cout << "\nIt requires the silver key";
+		if (player.silverKeys > 0) {
+			cout << "\n\n- You: seems like I can open it ";
+			cout << "\n\nClick '1' to open it";
+			cout << "\nClick '2' to leave";
+			cout << "\n\nSelect the option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				cout << "\n\n-You: Yes I opened it";
+				cout << "\n-You: What have we here?";
+				if (getSomething == 1) {
+					cout << "\n-You: Oh this is the green potion";
+					cout << "\n-You: I hope this is not the poison or something";
+					player.randomPotions += 1;
+					cout << "\n\nYou got the red potion";
+				}
+				else if (getSomething == 2) {
+					cout << "\n-You: I see the strange key";
+					player.keyForAlchemyTable = true;
+					cout << "\n\nYou got strange key";
+				}
+				else if (getSomething == 3) {
+					cout << "\n-You: Wow this some heal potions";
+					player.healPotion += 3;
+					cout << "\n\nYou got 3 potions";
+				}
+				else if (getSomething == 4) {
+					cout << "\n-You: That's a lot of gold";
+					player.golds += 500;
+					cout << "\n\nYou got 500 golds";
+				}
+				else if (getSomething == 5) {
+					cout << "\n-You: I see rocks for farrier";
+					player.rockUpgrade += 5;
+					cout << "\n\n-You: You got 5 rocks of upgrade";
+				}
+				_getche();
+				break;
+
+			case 2:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			default:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			}
+		}
+		else {
+			cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+			_getche();
+			restBonfire();
+		}
+	}
+	else if (material == 4) {
+		cout << "\nThis is the golden chest";
+		cout << "\nIt requries the golden key";
+		if (player.goldKeys > 0) {
+			cout << "\n\n- You: seems like I can open it ";
+			cout << "\n\nClick '1' to open it";
+			cout << "\nClick '2' to leave";
+			cout << "\n\nSelect the option: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				cout << "\n\n-You: Yes I opened it";
+				cout << "\n-You: What have we here?";
+				if (getSomething == 1) {
+					cout << "\n-You: Oh this is the red potion";
+					cout << "\n-You: I hope this is not the poison or something";
+					player.randomPotions += 1;
+					cout << "\n\nYou got the red potion";
+				}
+				else if (getSomething == 2) {
+					cout << "\n-You: I see 2 keys";
+					player.keys += 2;
+					cout << "\n\nYou got 2 keys";
+				}
+				else if (getSomething == 3) {
+					cout << "\n-You: Wow this some heal potions";
+					player.healPotion += 3;
+					cout << "\n\nYou got 3 potions";
+				}
+				else if (getSomething == 4) {
+					cout << "\n-You: That's a lot of gold";
+					player.golds += 500;
+					cout << "\n\nYou got 500 golds";
+				}
+				else if (getSomething == 5) {
+					cout << "\n-You: I see rocks for farrier";
+					player.rockUpgrade += 5;
+					cout << "\n\n-You: You got 5 rocks of upgrade";
+				}
+				_getche();
+				break;
+			case 2:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			default:
+				cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+				_getche();
+				restBonfire();
+				break;
+			}
+		}
+		else {
+			cout << "\n\n- You : Seems like I can not do anything so I going to come back to campfire";
+			_getche();
+			restBonfire();
+		}
+	}
+	restBonfire();
+}
+
+void foundSomething() {
+	system("cls");
+	restBonfire();
+}
+
+void genParry(TPlayer* pointPtr, int lucky, int parryChance) {
+
+	pointPtr->lucky = lucky;
+	pointPtr->parryChance = parryChance;
+
+	srand(unsigned(time(0)));
+	int chance = (10 / lucky) * 2;
+	
+	double parryYes = (0 + rand() % 100) * 0.1;
+
+	double parrychance = (lucky * parryChance) * 0.1;
+
+		if (parrychance >= parryYes) {
+			pointPtr->successParry = true;
+		}
+	
+}
+
+void genCritHit(TPlayer* pointPtr, int lucky, int howManyHits, int queue) {
+
+	pointPtr->lucky = lucky;
+	pointPtr->howManyHits = howManyHits;
+	pointPtr->queueCritHit = queue;
+
+	srand(unsigned(time(0)));
+	int chance = (10 / lucky) * 2;
+
+	if (queue >= chance) {
+		double critHitYes = (0 + rand() % 10) * 0.1;
+
+		double critHit = (lucky + howManyHits) * 0.1;
+
+		if (critHit >= critHitYes) {
+			pointPtr->successCrit = true;
+		}
+	}
+}
+
+void genDodge(TPlayer* pointPtr, int lucky, float dodge, int queue) {
+
+	//Player luck + luck from clothes = dodgeChance
+
+	pointPtr->lucky = lucky;
+	pointPtr->dodge = dodge;
+	pointPtr->queueDodge = queue;
+
+	int chance = (10 / lucky) * 2;
+
+	if (queue >= chance) {
+		double dodgeChance = (lucky + dodge) * 0.1;
+
+		srand(unsigned(time(0)));
+
+		double dodgeChancePlayer = (0 + rand() % 10) * 0.1;
+		if (dodgeChance > dodgeChancePlayer) {
+			pointPtr->successDodge = true;
+		}
+	}
+
+}
+
+void genAccuracy(TPlayer* pointPtr, int lucky, float accuracy, int howManyHitsAccuracy, int difference) {
+	pointPtr->lucky = lucky;
+	pointPtr->accuracy = accuracy;
+	pointPtr->howManyHitsAccuracy = howManyHitsAccuracy;
+	pointPtr->difference = difference;
+	int accuracyYes = static_cast<double>(lucky + howManyHitsAccuracy) / (lucky + howManyHitsAccuracy + difference + 1) * 100;
+	if (accuracyYes < accuracy) {
+		pointPtr->successMiss = true;
+		pointPtr->successDidNotMiss = false;
+	}
+	else {
+		pointPtr->successMiss = false;
+		pointPtr->successDidNotMiss = true;
+	}
+}
+
+void hardModeShow() {
+	system("cls");
+	cout << "I want to ask you about hard mode";
+	cout << "\nDo you want to turn it on?";
+	cout << "\nBecause if you do then the enemies will be more stronger, You'll starve faster and more ";
+	cout << "\nAlso, you will get some cool bonuses";
+	cout << "\nSo, do you want to tuen it on?";
+	cout << "\n\nClick '1' to say Yes";
+	cout << "\nClick '2' to say No";
+	cout << "\n\nSelect option: ";
+
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		player.hardMode = true;
+		cout << "\n\nI see you are the hero)";
+		cout << "\nAnyway, good luck, my friend";
+		_getche();
+		break;
+	case 2:
+		cout << "\n\nWell... I quite understand you..";
+		_getche();
+		break;
+	default:
+		cout << "\n\nWell... I quite understand you..";
+		_getche();
+		break;
+	}
+
+	distributionSkillPoints();
+}
+
+void usePotions(TPlayer* pointPtr,totalEnemy *pEtr) {
+	system("cls");
+	bool random = false;
+	cout << "Potions:";
+
+	cout << "\n\nClick '1' to use potion of flame";
+	cout << "\nClick '2' to use potion of frost";
+	cout << "\nClick '3' to use potion of healing";
+	cout << "\nClick '4' to use potion of strength";
+	cout << "\nClick '5' to use potion of poison";
+	cout << "\nClick '6' to use potion of Experience";
+	cout << "\nClick '7' to use potion of Random";
+	cout << "\n\nSelect option: ";
+
+	cin >> player.answerMain;
+	switch (player.answerMain) {
+	case 1:
+		fPotion.changeStatus(&potion);
+		break;
+
+	case 2:
+		frPotion.changeStatus(&potion);
+		break;
+	case 3:
+		hpotion.changeStatus(&potion);
+		break;
+	case 4:
+		sPotion.changeStatus(&potion);
+		break;
+	case 5:
+		pPotion.changeStatus(&potion);
+		break;
+	case 6:
+		ePotion.changeStatus(&potion);
+		break;
+	case 7:
+		random = true;
+		break;
+	default:
+		break;
+	}
+
+	if (random) {
+		system("cls");
+		srand(unsigned(time(0)));
+		int random = 1 + rand() % 4;
+		cout << "Do you want to throw or drink the potion?";
+		cout << "\n\nClick '1' to throw the potion";
+		cout << "\nClick '2' to drink the potion";
+		cout << "\n\nSelect option: ";
+		cin >> player.answerMain;
+		switch (random)
+		{
+		case 1:
+			if (player.answerMain == 1)
+				pEtr->inFire = true;
+			else pointPtr->inFire = true;
+			cout << "\n\nIt was fire potion";
+			break;
+		case 2:
+			if (player.answerMain == 1)
+				pEtr->isFrozen = true;
+			else pointPtr->isFrozen = true;
+			cout << "\n\nIt was frozen potion";
+			break;
+		case 3:
+			if (player.answerMain == 1)
+				pEtr->healed = true;
+			else pointPtr->healed = true;
+			cout << "\n\nIt was heal potion";
+			break;
+		case 4:
+			if (player.answerMain == 1)
+				pEtr->isPoisoned = true;
+			else pointPtr->isPoisoned = true;
+			cout << "\n\nIt was poison potion";
+			break;
+		default:
+			break;
+		}
+	}
+	potion.setStatus(&player);
+	_getche();
+}
+
+void useScrolls(TPlayer* pointPtr, totalEnemy* pEtr) {
+	system("cls");
+
+	cout << "You have " << player.randomScrolls << " scrools";
+	if (player.randomScrolls > 0) {
+		cout << "\n\nDo you want to use the scroll and get a random effect?";
+		cout << "\nClick '1' to say Yes";
+		cout << "\nClick '2' to say No";
+		cout << "\n\nSelect option: ";
+		cin >> player.answerMain;
+		if (player.answerMain == 2) {
+			restBonfire();
+		}
+
+		else {
+			srand(unsigned(time(0)));
+			int random = 1 + rand() % 5;
+
+			switch (random)
+			{
+			case 1:
+				cout << "\nYou got upgrade armor effect(increses armor +1";
+				break;
+			case 2:
+				cout << "\nYou got weakness effect(decreases strength)";
+				break;
+			case 3:
+				cout << "\nYou got upgrade shotgun effect(increases shotgun's damage +5)";
+				break;
+			case 4:
+				cout << "\nYou got upgrade wepon(decreases required strength for weapon";
+				break;
+			case 5:
+				cout << "\nYou got sevkjsnvs";
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	else {
+		cout << "Press any key to exit";
+	}
+	_getche();
+	restBonfire();
+}
+
+void ratRaces() {
+	system("cls");
+
+	srand(unsigned(time(0)));
+
+	int win = 1 + rand() % 3;
+
+	cout << "Rat Race!";
+	cout << "\n\n Just place a bet on the rat which you think will win";
+	cout << "\n\n -Farrier: Hello, adventure, do you want to place a bet?!";
+	cout << "\n\n Click '1' to say Yes";
+	cout << "\n Click '2' to say No";
+
+	cin >> player.answerMain;
+	switch (player.answerMain) {
+	case 1:
+		cout << "\n\n - You: Yes, I want";
+		break;
+	case 2: cout << "\n\n - You: No, I do not want";
+		_getche();
+		restBonfire();
+		break;
+	default:
+		restBonfire();
+		break;
+	}
+
+
+}
+
+void Skills() {
+
+	do {
+		system("cls");
+		cout << "Skills:";
+		cout << "\n\nHere you can upgrade your character by choosing (buying) skills below:";
+
+		if (player.skillsMedicine < 5) {
+			cout << "\n\n|Medicine| (" << player.skillsMedicine << " / 5) :";
+			cout << "\n___________________________________________________________________________";
+			cout << "\n\n'Proficiency at using heal potion' (+10 hp when you drink a heal potion)";
+			cout << "\n\n------------------------------------------------------------------------";
+		}
+		if (player.skillsMasterOfWeapons < 5) {
+			cout << "\n\n|Master of weapons| (" << player.skillsMasterOfWeapons << " / 5) :";
+			cout << "\n___________________________________________________________________";
+			cout << "\n\n'Now, you take more damage with Shotgun ' (+2 to shotgun damage)";
+			cout << "\n\n----------------------------------------------------------------";
+		}
+		if (player.skillsDamageResistance < 5) {
+			cout << "\n\n|Damage Resistance| (" << player.skillsDamageResistance << " / 5) :";
+			cout << "\n___________________________________________________";
+			cout << "\n\n'Any damage taken is reduced' (+1 to your armor)";
+			cout << "\n\n------------------------------------------------";
+		}
+		if (player.skillsScience < 5) {
+			cout << "\n\n|Science| (" << player.skillsScience << " / 5) :";
+			cout << "\n__________________________________________";
+			cout << "\n\n'Increases your max HP' (+10 to max hp)";
+			cout << "\n\n---------------------------------------";
+		}
+		if (player.skillsDeepPockets < 5) {
+			cout << "\n\n|Deep pockets| (" << player.skillsDeepPockets << " / 5) :";
+			cout << "\n________________________________________________";
+			cout << "\n\n'You can carry more bullets' (+1 to CarryMax)";
+			cout << "\n\n---------------------------------------------";
+		}
+
+		if (player.skillsManaSharpness < 5) {
+			cout << "\n\n|Magic sword| (" << player.skillsManaSharpness << " / 5) :";
+			cout << "\n____________________________________________________________________";
+			cout << "\n\n'You can sharpen your sword more efficiently' (+1 to damage skill)";
+			cout << "\n\n-----------------------------------------------------------------";
+		}
+
+		if (player.skillsInvisibility < 5) {
+			cout << "\n\n|Invisibility| (" << player.skillsInvisibility << " / 5) :";
+			cout << "\n______________________________________________________________";
+			cout << "\n\n'You can become invisible for a short period time' (+1 turn)";
+			cout << "\n\n-----------------------------------------------------------";
+		}
+
+		if (player.skillsLucky < 5 && player.level >= 10) {
+
+			cout << "\n\n|Luck| (" << player.skillsLucky << " / 5) :";
+			cout << "\n___________________________________";
+			cout << "\n\n'You now more lucky' (+1 to luck)";
+			cout << "\n\n--------------------------------";
+		}
+		cout << "\n\n Your level is " << player.level;
+		cout << "\n Your experience is " << player.experience;
+		cout << "\n You have " << player.skills << " skills";
+		cout << "\n\n Click '1' to upgrade the first skill (Medicine)";
+		cout << "\n Click '2' to upgrade the second skill (Master of weapons)";
+		cout << "\n Click '3' to upgrade the thirth skill (Damage Resistance)";
+		cout << "\n Click '4' to upgrade the fortht skill (Science) ";
+		cout << "\n Click '5' to upgrade the fifth skill (Deep pockets) ";
+		cout << "\n Click '6' to upgrade the seventh skill (Magic sword) ";
+		if (player.level >= 10) {
+			cout << "\n Click '10' to upgrade the luck skill (Lucky) ";
+		}
+		cout << "\n Click '0' to exit";
+		cout << "\n\nSelect answer: ";
+		cin >> player.answerMain;
+		switch (player.answerMain) {
+		case 0:
+			restBonfire();
+			break;
+		case 1:
+			if (player.skills > 0 && player.skillsMedicine < 5) {
+				player.healPotionEfficient += 10;
+				player.skillsMedicine += 1;
+				player.skills -= 1;
+			}
+			break;
+		case 2:
+			if (player.skills > 0 && player.skillsMasterOfWeapons < 5) {
+				player.shotgunDamage += 2;
+				player.skillsMasterOfWeapons += 1;
+				player.skills -= 1;
+			}
+			break;
+		case 3:
+			if (player.skills > 0 && player.skillsDamageResistance < 5) {
+				player.armor += 1;
+				player.skillsDamageResistance += 1;
+				player.skills -= 1;
+			}
+			break;
+		case 4:
+			if (player.skills > 0 && player.skillsScience < 5) {
+				player.maxHp += 10;
+				player.skillsScience += 1;
+				player.skills -= 1;
+			}
+			break;
+		case 5:
+			if (player.skills > 0 && player.skillsDeepPockets < 5) {
+				player.shotgunShellsCarryMax += 1;
+				player.skillsDeepPockets += 1;
+				player.skills -= 1;
+			}
+			break;
+		case 6:
+			if (player.skills > 0 && player.skillsManaSharpness < 5) {
+				player.powerOfSharpness += 1;
+				player.skillsManaSharpness += 1;
+				player.skills -= 1;
+			}
+			break;
+		case 10:
+			if (player.skills > 0 && player.skillsLucky < 5 && player.level >= 10) {
+				player.lucky += 1;
+				player.skillsLucky += 1;
+				player.skills -= 1;
+			}
+			break;
+		default:
+			cout << "\n\nIncorrect number!!";
+			break;
+		}
+	} while (true);
+}
+
+void Shop() {
+
+	system("cls");
+	bool success = false;
+
+	vector<int>stuff;
+	srand(unsigned(time(0)));
+	for (int i = 0; i < 10; i++) {
+		int item = 1 + rand() % 18;
+		stuff.push_back(item);
+	}
+	random_shuffle(stuff.begin(), stuff.end());
+	do {
+		system("cls");
+		cout << "\t\t\t\t-Farrier: Welcome to my shop! I have usefull stuff, so here is my assortment:";
+		cout << "\t\t\tYour golds: " << player.golds;
+		cout << "\n\nConsumables:";
+		if (find(stuff.begin(), stuff.end(), 1) != stuff.end())
+			cout << "\n\nClick '1' to buy heal Potion - 50 golds";
+		if (find(stuff.begin(), stuff.end(), 2) != stuff.end())
+		cout << "\nClick '2' to buy mana Potion - 50 golds";
+		if (find(stuff.begin(), stuff.end(), 3) != stuff.end())
+		cout << "\nClick '3' to buy Raw Meat - 50 golds";
+		if (find(stuff.begin(), stuff.end(), 4) != stuff.end())
+		cout << "\nClick '4' to buy a Shotgun Shell - 50 golds ";
+		if (find(stuff.begin(), stuff.end(), 5) != stuff.end())
+		cout << "\nClick '5' to buy fuel - 60 golds ";
+		cout << "\n\nMaterials:";
+		if (find(stuff.begin(), stuff.end(), 6) != stuff.end())
+		cout << "\n\nClick '6' to buy scrap - 100 golds ";
+		if (find(stuff.begin(), stuff.end(), 7) != stuff.end())
+		cout << "\nClick '7' to buy blade - 200 golds ";
+		if (find(stuff.begin(), stuff.end(), 8) != stuff.end())
+		cout << "\nClick '8' to buy tape - 150 golds ";
+		if (find(stuff.begin(), stuff.end(), 9) != stuff.end())
+		cout << "\nClick '9' to buy wire - 250 golds ";
+		cout << "\n\nClothes:";	
+		if (find(stuff.begin(), stuff.end(), 10) != stuff.end())
+		cout << "\n\nClick '10' to buy Steel Helmet - 250 golds ";
+		if (find(stuff.begin(), stuff.end(), 11) != stuff.end())
+		cout << "\nClick '11' to buy Iron Helmet - 500 golds ";
+		if (find(stuff.begin(), stuff.end(), 12) != stuff.end())
+		cout << "\nClick '12' to buy Leather Jacket - 250 golds ";
+		if (find(stuff.begin(), stuff.end(), 13) != stuff.end())
+		cout << "\nClick '13' to buy Iron Armor - 500 golds ";
+		if (find(stuff.begin(), stuff.end(), 14) != stuff.end())
+		cout << "\nClick '14' to buy Leather Pants - 250 golds ";
+		if (find(stuff.begin(), stuff.end(), 15) != stuff.end())
+		cout << "\nClick '15' to buy Iron Pants - 500 golds ";
+		if (find(stuff.begin(), stuff.end(), 16) != stuff.end())
+		cout << "\nClick '16' to buy Leather Shoes  - 250 golds ";
+		if (find(stuff.begin(), stuff.end(), 17) != stuff.end())
+		cout << "\nClick '17' to buy Iron Shoes  - 500 golds ";		
+		cout << "\n\nClick '0' to Exit";
+		cout << "\n\nSelect answer: ";
+		cin >> player.answerMain;
+		switch (player.answerMain) {
+
+		case 1:
+
+			if (player.golds >= 50) {
+				player.healPotion += 1;
+				player.golds -= 50;
+			}
+			break;
+		case 2:
+			if (player.golds >= 50) {
+				player.manaPotion += 1;
+				player.golds -= 50;
+			}
+			break;
+		case 3:
+			if (player.golds >= 50) {
+				player.Meat += 1;
+				player.golds -= 50;
+			}
+			break;
+
+		case 4:
+			if (player.golds >= 50 && player.shotgunShellsCarry <= player.shotgunShellsCarryMax) {
+				player.shotgunShellsCarry += 1;
+				player.golds -= 50;
+			}
+			break;
+		case 5:
+			if (player.golds >= 60) {
+				player.fuel += 1;
+				player.golds -= 60;
+			}
+			break;
+		case 6:
+
+			if (player.golds >= 100) {
+				player.scrap += 1;
+				player.golds -= 100;
+			}
+			break;
+		case 7:
+
+			if (player.golds >= 200) {
+				player.blade += 1;
+				player.golds -= 200;
+			}
+			break;
+		case 8:
+
+			if (player.golds >= 150) {
+				player.tape += 1;
+				player.golds -= 150;
+			}
+			break;
+		case 9:
+			if (player.golds >= 250) {
+				player.wire += 1;
+				player.golds -= 250;
+			}
+			break;
+		case 10:
+			if (player.golds >= 250 && find(stuff.begin(), stuff.end(), 10) != stuff.end()) {
+				player.golds -= 250;
+				player.steelHelmet = true;
+			}
+			break;
+		case 11:
+			if (player.golds >= 500 && find(stuff.begin(), stuff.end(), 11) != stuff.end()) {
+				player.ironHelmet = true;
+				player.golds -= 500;
+			}
+			break;
+		case 12:
+			if (player.golds >= 250 && find(stuff.begin(), stuff.end(), 12) != stuff.end()) {
+				player.leatherJacket = true;
+				player.golds -= 250;
+			}
+			break;
+		case 13:
+			if (player.golds >= 500 && find(stuff.begin(), stuff.end(), 13) != stuff.end()) {
+				player.ironArmorTorso = true;
+				player.golds -= 500;
+			}
+			break;
+		case 14:
+			if (player.golds >= 500 && find(stuff.begin(), stuff.end(), 14) != stuff.end()) {
+				player.leatherPants = true;
+				player.golds -= 500;
+			}
+			break;
+		case 15:
+			if (player.golds >= 500 && find(stuff.begin(), stuff.end(), 15) != stuff.end()) {
+				player.ironArmorLegs = true;
+				player.golds -= 500;
+			}
+			break;
+		case 16:
+			if (player.golds >= 250 && find(stuff.begin(), stuff.end(), 16) != stuff.end()) {
+				player.leatherShoes = true;
+				player.golds -= 250;
+			}
+			break;
+		case 17:
+			if (player.golds >= 500 && find(stuff.begin(), stuff.end(), 17) != stuff.end()) {
+				player.ironArmorShoes = true;
+				player.golds -= 500;
+			}
+			break;
+
+		case 0:
+			success = true;
+			break;
+		}
+
+	} while (!success);
+	system("cls");
+	cout << "-Farrier: So, do you want something to buy or will you go?";
+	cout << "\n\nClick '1' to buy something ";
+	cout << "\nClick '2' to upgrade something ";
+	cout << "\nClick '3' to leave ";
+	cout << "\n\nSelect answer: ";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		Shop();
+		break;
+	case 2:
+		Forge();
+		break;
+	case 3:
+		restBonfire();
+		break;
+	default:
+		break;
+	}
+}
+
+void Forge() {
+	system("cls");
+	bool success = false;
+	do {
+		system("cls");
+		cout << "\t\t\t\t-Farrier: Welcome to my forge! I can do almost everything for you!:";
+		cout << "\n\nYou have: " << player.rockUpgrade << " rocks";
+		cout << "\n\nYour golds: " << player.golds;
+		cout << "\n\nYour damage: " << player.damage;
+		cout << "\n\nClick '1' to upgrade the sword - 200 golds(Needs " << sword.requiresRocks << " rocks); (Current Damage " << sword.damage <<");" << "(Level: "<<sword.level<<")";
+		if (player.dagger == true) {
+			cout << "\nClick '2' to upgrade the dagger - 250 golds(Needs " << dagger.requiresRocks << " rocks); (Current Damage " << dagger.damage << ");" << "(Level: " << dagger.level << ")";
+		}
+		if (player.machete == true) {
+			cout << "\nClick '3' to upgrade the machete - 300 golds(Needs " << machete.requiresRocks << " rocks); (Current Damage " << machete.damage << ");" << "(Level: " << machete.level << ")"; 
+		}
+		if (player.katana == true) {
+			cout << "\nClick '4' to upgrade the katana - 400 golds(Needs " << katana.requiresRocks << " rocks); (Current Damage " << katana.damage << ");" << "(Level: " << katana.level << ")"; 
+		}
+		if (player.axe == true) {
+			cout << "\nClick '5' to upgrade the axe - 500(Needs " << axe.requiresRocks << " rocks);  (Current Damage " << axe.damage << ");" << "(Level: " << axe.level << ")"; 
+		}
+		cout << "\nClick '0' to Exit";
+		cout << "\n\nSelect answer: ";
+
+		player.answerMain = _getche();
+
+		if (player.answerMain == '1' && player.golds >= 200 && player.rockUpgrade >= sword.requiresRocks) {
+			sword.upgrade();
+			player.golds -= 200;
+			player.rockUpgrade -= sword.requiresRocks;
+		}
+		else if (player.answerMain == '2' && player.golds >= 250 && player.rockUpgrade >= dagger.requiresRocks && player.dagger == true) {
+			dagger.upgrade();
+			player.golds -= 250;
+			player.rockUpgrade -= dagger.requiresRocks;
+		}
+		else if (player.answerMain == '3' && player.golds >= 300 && player.rockUpgrade >= machete.requiresRocks && player.machete == true) {
+			machete.upgrade();
+			player.golds -= 300;
+			player.rockUpgrade -= machete.requiresRocks;
+		}
+		else if (player.answerMain == '4' && player.golds >= 300 && player.rockUpgrade >= katana.requiresRocks && player.katana == true) {
+			katana.upgrade();
+			player.golds -= 400;
+			player.rockUpgrade -=katana.requiresRocks;
+		}
+		else if (player.answerMain == '5' && player.golds >= 500 && player.rockUpgrade >= axe.requiresRocks && player.axe == true) {
+			axe.upgrade();			
+			player.golds -= 500;
+			player.rockUpgrade -= axe.requiresRocks;
+		}
+		
+		else if (player.answerMain == '0') {
+			success = true;
+		}
+		else {
+			cout << "\n\nYOU DO NOT HAVE ENOUGH MONEY OR ROCKS!!! ";
+			_getche();
+		}
+	} while (!success);
+	system("cls");
+	cout << "\n\n-Farrier: So, do you want something to buy or will you go?";
+	cout << "\n\nClick '1' to buy something ";
+	cout << "\nClick '2' to upgrade something ";
+	cout << "\nClick '3' to leave ";
+	cout << "\n\nSelect answer: ";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		Shop();
+		break;
+	case 2:
+		Forge();
+		break;
+	case 3:
+		restBonfire();
+		break;
+	default:
+		break;
+	}
+}
+
+void distributionSkillPoints() {
+
+	bool FiveX = false;
+	bool OneX = true;
+	bool TwoX = false;
+	int skillPoints;
+
+	if (player.hardMode == true) {
+		skillPoints = 20;
+	}
+	else {
+
+		skillPoints = 15;
+	}
+
+	do {
+		system("cls");
+		cout << "Hi there, here you can distrubute your skill points";
+		cout << "\n\n Left skills points: " << skillPoints;
+		cout << "\n\n Skills:";
+		cout << "\n\n(1)Armor: " << player.armor;
+		cout << "\n(2)Strength: " << player.strength;
+		cout << "\n(3)MaxHp: " << player.maxHp;
+		cout << "\n(4)MaxMana: " << player.maxMana;
+		cout << "\n(5)Lucky: " << player.lucky << " Warning! This skill seriously affects on the game difficulty (So, it costs 5  skills)";
+		cout << "\n\n(6)1X skills: " << OneX;
+		cout << "\n(7)2X skills: " << TwoX;
+		cout << "\n(8)5X skills: " << FiveX;
+		cout << "\n\nSelect: ";
+
+		cin >> player.answerMain;
+
+		switch (player.answerMain) {
+
+		case 1:
+			if (OneX == true) {
+				player.armor += 1;
+				skillPoints -= 1;
+			}
+			else if (FiveX == true && skillPoints >= 5) {
+				player.armor += 5;
+				skillPoints -= 5;
+			}
+			else if (TwoX == true && skillPoints >= 2) {
+				player.armor += 2;
+				skillPoints -= 2;
+			}
+			break;
+		case 2:
+			if (OneX == true) {
+				player.strength += 1;
+				skillPoints -= 1;
+			}
+			else if (FiveX == true && skillPoints >= 5) {
+				player.strength += 5;
+				skillPoints -= 5;
+			}
+			else if (TwoX == true && skillPoints >= 2) {
+				player.strength += 2;
+				skillPoints -= 2;
+			}
+			break;
+		case 3:
+			if (OneX == true) {
+				player.maxHp += 10;
+				skillPoints -= 1;
+			}
+			else if (FiveX == true && skillPoints >= 5) {
+				player.maxHp += 50;
+				skillPoints -= 5;
+			}
+			else if (TwoX == true && skillPoints >= 2) {
+				player.maxHp += 20;
+				skillPoints -= 2;
+			}
+			break;
+		case 4:
+			if (OneX == true) {
+				player.maxMana += 2;
+				skillPoints -= 1;
+			}
+			else if (FiveX == true && skillPoints >= 5) {
+				player.maxMana += 10;
+				skillPoints -= 5;
+			}
+			else if (TwoX == true && skillPoints >= 2) {
+				player.maxMana += 4;
+				skillPoints -= 2;
+			}
+			break;
+		case 5:
+			if (skillPoints >= 5) {
+				player.lucky += 1;
+				skillPoints -= 5;
+			}
+			break;
+		case 6:
+			OneX = true;
+			TwoX = false;
+			FiveX = false;
+			break;
+		case 7:
+			OneX = false;
+			TwoX = true;
+			FiveX = false;
+			break;
+		case 8:
+			OneX = false;
+			TwoX = false;
+			FiveX = true;
+		default:
+			break;
+		}
+
+		if (skillPoints <= 0) {
+			system("cls");
+			cout << "Here is your result: ";
+			cout << "\n\nArmor: " << player.armor;
+			cout << "\nStrength: " << player.strength;
+			cout << "\nMaxHp: " << player.maxHp;
+			cout << "\nMaxMana: " << player.maxMana;
+			cout << "\nLucky: " << player.lucky;
+			cout << "\n\nIs it your last answer? ";
+			cout << "\nClick '1' to say Yes";
+			cout << "\nClick '2' to say No";
+			cout << "\n\nSelect answer: ";
+			cin >> player.answerMain;
+			switch (player.answerMain) {
+			case 1:
+				if (player.hardMode == true) {
+					player.strength += 2;
+					player.armor += 1;
+					player.golds += 200;
+					player.goldKeys += 1;
+					player.healPotion += 2;
+					player.manaPotion += 2;
+				}
+				player.hp = player.maxHp;
+				player.mana = player.maxMana;
+				ChooseDifficulty();
+				break;
+			case 2:
+				skillPoints = 15;
+				player.armor = 0;
+				player.strength = 0;
+				player.maxHp = 100;
+				player.maxMana = 20;
+				player.lucky = 3;
+				distributionSkillPoints();
+				break;
+			default:
+				skillPoints = 15;
+				player.armor = 0;
+				player.strength = 0;
+				player.maxHp = 100;
+				player.maxMana = 20;
+				player.lucky = 3;
+				distributionSkillPoints();
+				break;
+			}
+		}
+	} while (true);
+
+}
+
+void bleedingGuy() {
+	system("cls");
+	player.bloodingGuy = true;
+	cout << "You saw a guy sitting on the floor";
+	cout << "\nYou ran up to him";
+	cout << "\n-You: What happened to you?";
+	cout << "\n You see the blood over the place";
+	cout << "\n Jesus, he is bleeding out!";
+	cout << "\n You can  tear up your clothes and stop his blooding or you can leave him";
+	cout << "\n\n Click '1' to help him";
+	cout << "\n Click '2' to leave him";
+	cout << "\n\n Select answer: ";
+	cin >> player.answerMain;
+	switch (player.answerMain) {
+	case 1:
+		cout << "\n\nYou teared up your clothes and stoped blooding  ";
+		cout << "\nStranger: Thanks you, adventurer. Take this amulet";
+		cout << "\n\nYou took the amulet it's spreading some aura";
+		_getche();
+		player.talisman = true;
+		player.savedGuy = true;
+		cout << "\n\nSuddenly you heard some noices coming out of the darkness";
+		cout << "\n Deafening noices";
+		cout << "\n You see something big is coming";
+		cout << "\nStranger: WATCH OUT!!!....";
+		cout << "\n Click any key to continue";
+		_getche();
+		checkStatus();
+		break;
+	case 2:
+		cout << "\n\nYou left him to die";
+		_getche();
+		restBonfire();
+		break;
+	default:
+		break;
+	}
+}
+
+void eventFarrier() {
+	system("cls");
+
+	if (player.sideQuestSkinRatAccept == true && player.SkinRat == 4) {
+		cout << "-You: I found all 4 rat skins";
+		cout << "\n-Farrier: Ohh thank you so much";
+		cout << "\n- Here is your award";
+		cout << "\n\n You got 300 golds";
+		player.golds += 300;
+		_getche();
+		eventFarrier();
+	}
+
+	if (player.savedGuy == true) {
+		cout << " - Farrier: Hey adventure, I heard that you saved my friend's life ";
+		cout << "\n- Farrier: Thanks you!";
+		cout << "\n - Farrier: Take this as a reward";
+		cout << "\n\n You got 300 golds";
+		player.golds += 300;
+		player.savedGuy = false;
+		_getche();
+		eventFarrier();
+	}
+
+	if (player.sideQuestSkinRatAccept == false && player.sideQuestSkinRatDidNotAccept == false) {
+		cout << "Forge";
+		cout << "\n\n-Farrier: Hey adventure, can you help me? ";
+		cout << "\nClick '1' to say Yes";
+		cout << "\nClick '2' to say No";
+		cout << "\n\n Select answer: ";
+		cin >> player.answerMain;
+		switch (player.answerMain) {
+		case 1:
+			cout << "\n -You: Yes of course, what is it?";
+			cout << "\n -Farrier: Listen up, i need 4 rat skins for my potion";
+			cout << "\n -Farrier: Can you bring me them? I will pay you a lot of money";
+			cout << "\n -You: Okey, i will help you";
+			player.sideQuestSkinRatAccept = true;
+			break;
+		case 2:
+			cout << "\n -You: No, i don't have time for it";
+			player.sideQuestSkinRatDidNotAccept = true;
+			break;
+		default:
+			eventFarrier();
+			break;
+		}
+		_getche();
+		eventFarrier();
+	}
+
+	cout << "Forge";
+	cout << "\n\n-Farrier: Hey adventure, do you want to buy something? ";
+	cout << "\n-Farrier: Or you want upgrade your gear?";
+	cout << "\n\n Click '1' to say no ";
+	cout << "\n Click '2' to upgrade your gear";
+	cout << "\n Click '3' to buy something";
+	cout << "\n Click '4' to go to the rat race";
+	cout << "\n\nSelect answer: ";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+
+	case 1:
+		restBonfire();
+		break;
+	case 2:
+		Forge();
+		break;
+	case 3:
+		Shop();
+		break;
+	case 4:
+		ratRaces();
+		break;
+	default:
+		eventFarrier();
+		break;
+	}
+}
+
+void eventRock() {
+	system("cls");
+	cout << "Rock";
+	cout << "\nYou came closer to that rock";
+	cout << "\nIt is shining";
+	cout << "\nYou picked up that rock and put it in your pocket";
+	cout << "\nYou feel somethin is going on";
+	cout << "\nNow you yourself more stronger than usuall";
+	player.maxHp += 10;
+	cout << "\nYour MaxHp has increased to " << player.maxHp;
+	player.eventRock = true;
+	_getche();
+	restBonfire();
+}
+
+void ShowEasy() {
+	system("cls");
+	cout << "\t\t\t\t\t\t\tEasy Level";
+	cout << "\nThis is the most easiest difficulty";
+	cout << "\n\nEnemies make not much damage ";
+	cout << "\nEnemies have not much armor";
+	cout << "\nEnemies have less hp";
+	cout << "\n\nPlaying with that type of difficulty you don't get any bonuses";
+	cout << "\n\nAre you sure you want to choose this difficulty level? ";
+	cout << "\n\nClick '1' - Yes";
+	cout << "\nClick '2' - No";
+	cout << "\n\nSelect answer: ";
+
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+
+	case 1:
+		rat.changeStatusEasy(3, 30, 8);
+		org.changeStatusEasy(5, 50, 10);
+		goblin.changeStatusEasy(0, 60, 4);
+		Begin();
+		break;
+	case 2:
+		ChooseDifficulty();
+		break;
+	default:
+		ChooseDifficulty();
+		break;
+	}
+}
+
+void ShowMedium() {
+	
+	system("cls");
+	cout << "\t\t\t\t\t\t\tMedium Level";
+	cout << "\nThis is a common difficulty";
+	cout << "\n\nEnemies make normal damage ";
+	cout << "\nEnemies have normal armor";
+	cout << "\nEnemies have normal hp";
+	cout << "\n\nPlaying with that type of difficulty you don't get any bonuses";
+	cout << "\n\nAre you sure you want to choose this difficulty level? ";
+	cout << "\n\nClick '1' - Yes";
+	cout << "\nClick '2' - No";
+	cout << "\n\nSelect answer: ";
+
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		rat.changeStatusMedium(4, 40, 10);
+		org.changeStatusMedium(6, 60, 12);
+		goblin.changeStatusMedium(0, 70, 5);
+		player.shotgunDamage = 15;
+		Begin();
+		break;
+	case 2:
+		ChooseDifficulty();
+		break;
+	default:
+		ChooseDifficulty();
+		break;
+	}
+}
+
+void ShowHard() {
+	
+	system("cls");
+	cout << "\t\t\t\t\t\t\tHard Level";
+	cout << "\nThis one is really hard";
+	cout << "\n\nEnemies make more damage ";
+	cout << "\nEnemies have more armor";
+	cout << "\nEnemies have more hp";
+	cout << "\n\nPlaying with that type of difficulty you get bonuses:";
+	cout << "\n+ 1 strength";
+	cout << "\n+ 1 armor";
+	cout << "\n\nAre you sure you want to choose this difficulty level? ";
+	cout << "\n\nClick '1' - Yes";
+	cout << "\nClick '2' - No";
+	cout << "\nSelect answer: ";
+
+	cin >> player.answerMain;
+
+	switch (player.answerMain)
+	{
+	case 1:
+		rat.changeStatusHard(5, 60, 12);
+		org.changeStatusHard(6, 65, 15);
+		goblin.changeStatusHard(0, 80, 8);
+		player.shotgunDamage = 20;
+		player.armor += 1;
+		player.strength += 1;
+		Begin();
+		break;
+	case 2:
+		ChooseDifficulty();
+		break;
+	default:
+		ChooseDifficulty();
+		break;
+	}
+}
+
+void ShowNightmare() {
+	
+	system("cls");
+
+	cout << "\t\t\t\t\t\t\tNightmare Level";
+	cout << "\n\nThe hardest level";
+	cout << "\n\nEnemies make more more damage ";
+	cout << "\nEnemies have more more armor";
+	cout << "\nEnemies have more more hp";
+	cout << "\n\nPlaying with that type of difficulty you get bonuses:";
+	cout << "\n\n+ 2 strength";
+	cout << "\n+ 2 armor";
+	cout << "\n\nAre you sure you want to choose this difficulty level? ";
+	cout << "\n\nClick '1' - Yes";
+	cout << "\nClick '2' - No";
+	cout << "\n\nSelect answer: ";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		rat.changeStatusNightmare(10, 70, 15);
+		org.changeStatusNightmare(7, 75, 17);
+		goblin.changeStatusNightmare(0, 90, 10);
+		player.strength += 2;
+		player.armor += 2;
+		player.shotgunDamage = 22;
+		Begin();
+		break;
+	case 2:
+		ChooseDifficulty();
+		break;
+	default:
+		ChooseDifficulty();
+		break;
+	}
+
+}
+
+void ShowW() {
+	system("cls");
+	cout << "\t\t\t\t\t\t\t??????? Level";
+	cout << "\nThis is adwhge";
+	cout << "\n\nEnemies make egw dawgwage ";
+	cout << "\nEnemies have mwegore argmeggor";
+	cout << "\nEnemies have mgegore hegp";
+	cout << "\n\nPlaying with that type of difficulty you get bonuses:";
+	cout << "\n\n+ 5 strength";
+	cout << "\n+ 4 armor";
+	cout << "\n+ 200 golds";
+	cout << "\n\nAre you sure you want to choose this difficulty level? ";
+	cout << "\n\nClick '1' - Yes";
+	cout << "\nClick '2' - No";
+	cout << "\n\nSelect answer: ";
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		rat.changeStatusJesus(11, 80, 20);
+		org.changeStatusJesus(15, 100, 20);
+		goblin.changeStatusJesus(0, 120, 15);
+		player.strength += 5;
+		player.golds += 200;
+		player.armor += 4;
+		player.shotgunDamage = 30;
+		Begin();
+		break;
+	case 2:
+		ChooseDifficulty();
+		break;
+	default:
+		ChooseDifficulty();
+		break;
+	}
+}
+
+void Begin() {
+	system("cls");
+	sword.changeStatus(5, 5);
+	dagger.changeStatus(8, 10);
+	machete.changeStatus(12, 15);
+	katana.changeStatus(15, 18);
+	axe.changeStatus(20, 19);
+	sword.setStatus(&player);
+	string dialog[] = {
+	"You woke up",
+	"Your head hearts really hard.",
+	"- You: Ahh crap what happened to me?.",
+	"- You: Where am I?.",
+	"- You: I should get of here.",
+	"You are lying on the floor .",
+	"You saw a campfire and an old sword forward you",
+	"You came closer and took a sword",
+	"\n.......",
+	};
+
+	for (auto& phrase : dialog) {
+		cout << "" << phrase << '\n';
+		_getche();
+	}
+	restBonfire();
+}
+
+void ChooseDifficulty() {
+	system("cls");
+	cout << "\nWelcome to the game! Now I want you to choose the difficulty level: ";
+	cout << "\n\n Click '1' to choose Easy level";
+	cout << "\n Click '2' to choose Medium level";
+	cout << "\n Click '3' to choose Hard level";
+	cout << "\n Click '4' to choose Nightmare level";
+	cout << "\n Crhack '5' t c ??????";
+	cout << "\n\n Select answer: ";
+
+	cin >> player.answerMain;
+
+	switch (player.answerMain) {
+	case 1:
+		ShowEasy();
+		break;
+	case 2:
+		ShowMedium();
+		break;
+	case 3:
+		ShowHard();
+		break;
+	case 4:
+		ShowNightmare();
+		break;
+	case 5:
+		ShowW();
+		break;
+	default:
+		ChooseDifficulty();
+		break;
+	}
+}
+
+int main() {
+	Player player;
+	do {
+		system("cls");
+		gotoxy(40, 5); cout << " -------------------------------";
+		gotoxy(40, 6); cout << " |     Welcome to RPG game!    | ";
+		gotoxy(40, 7); cout << " ------------------------------- ";
+		gotoxy(10, 10); cout << "1. Start Game";
+		gotoxy(10, 11); cout << "2. Instructions";
+		gotoxy(10, 12); cout << "3. Story";
+		gotoxy(10, 13); cout << "4. Quit";
+		gotoxy(10, 16); cout << "Select option: ";
+
+		int a = _getche();
+
+		if (a == '1') hardModeShow();
+		else if (a == '2') Instructions();
+		else if (a == '3') Story();
+		else if (a == '4') exit(0);
+
+	} while (1);
+
+	return 0;
+}
+
+
+
